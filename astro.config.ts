@@ -135,7 +135,10 @@ export default defineConfig({
     }),
     shikiConfig: {
       // Code blocks follow the site theme; see the `.astro-code` rules in tailwind.css.
-      themes: { light: 'github-light', dark: 'github-dark' },
+      // The `-default` GitHub themes are the pair closest to the old one whose every
+      // token passes WCAG AA on the posts' code blocks: comments and CSS custom
+      // properties fall below 4.5:1 in `github-light` / `github-dark`.
+      themes: { light: 'github-light-default', dark: 'github-dark-default' },
     },
   },
 

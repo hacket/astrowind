@@ -2,21 +2,21 @@
    这里只放 token 和品牌印记。首页组件样式在 hacket-dashboard.css、hacket-widgets.css、hacket-nav.css。 */
 
 :root {
-  /* 亮色：冷灰底，紫罗兰强调（WCAG AA） */
+  /* 亮色：暖米白底，深金强调（WCAG AA）。金色在亮底上要够深才够对比 */
   --aw-font-sans: var(--font-inter), 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
   --aw-font-serif: 'Noto Serif SC', 'Songti SC', 'STSong', Georgia, serif;
   --aw-font-heading: var(--font-inter), 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
   --aw-font-mono: var(--font-jetbrains-mono, ui-monospace), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --aw-color-primary: rgb(124 58 237); /* #7C3AED 紫罗兰 */
-  --aw-color-secondary: rgb(14 116 144); /* #0E7490 青 */
-  --aw-color-accent: rgb(190 18 60); /* #BE123C 玫红 */
-  --aw-color-link: rgb(109 40 217); /* #6D28D9 */
+  --aw-color-primary: rgb(154 98 6); /* #9A6206 金 */
+  --aw-color-secondary: rgb(15 118 110); /* #0F766E 青绿 */
+  --aw-color-accent: rgb(190 18 60); /* #BE123C 玫红，警示色：删除这类危险操作 */
+  --aw-color-link: rgb(154 98 6);
 
   --aw-color-text-heading: rgb(15 23 42);
   --aw-color-text-default: rgb(51 65 85);
   --aw-color-text-muted: rgb(91 103 121);
-  --aw-color-bg-page: rgb(238 241 248);
+  --aw-color-bg-page: rgb(250 247 241); /* #FAF7F1 */
   --aw-color-bg-page-dark: rgb(7 10 18);
 
   --primary-foreground: #ffffff;
@@ -27,11 +27,11 @@
   --hacket-surface-strong: rgb(255 255 255 / 92%);
   --hacket-subtle: rgb(15 23 42 / 5%);
   --hacket-border: rgb(15 23 42 / 10%);
-  --hacket-border-hover: rgb(124 58 237 / 55%);
+  --hacket-border-hover: rgb(154 98 6 / 55%);
   --hacket-shine: rgb(255 255 255 / 90%);
   --hacket-grid: rgb(15 23 42 / 5%);
-  --hacket-aura-1: rgb(124 58 237 / 16%);
-  --hacket-aura-2: rgb(34 211 238 / 14%);
+  --hacket-aura-1: rgb(246 196 83 / 26%);
+  --hacket-aura-2: rgb(45 212 191 / 14%);
 
   /* 五行：金木水火土。hacket-nav.json 的 colorVar 按名字引用 */
   --root-metal: #8f5d06;
@@ -42,11 +42,11 @@
 }
 
 .dark {
-  /* 暗色：深空蓝底，霓虹强调（WCAG AA） */
-  --aw-color-primary: rgb(167 139 250); /* #A78BFA */
-  --aw-color-secondary: rgb(34 211 238); /* #22D3EE */
-  --aw-color-accent: rgb(251 113 133); /* #FB7185 */
-  --aw-color-link: rgb(167 139 250);
+  /* 暗色：深空蓝底，金色和青绿强调（WCAG AA） */
+  --aw-color-primary: rgb(246 196 83); /* #F6C453 金 */
+  --aw-color-secondary: rgb(45 212 191); /* #2DD4BF 青绿 */
+  --aw-color-accent: rgb(251 113 133); /* #FB7185 玫红，警示色 */
+  --aw-color-link: rgb(246 196 83);
 
   --aw-color-text-heading: rgb(241 244 251);
   --aw-color-text-default: rgb(182 190 210);
@@ -54,18 +54,18 @@
   --aw-color-bg-page: rgb(7 10 18);
 
   /* 强调色是亮色，按钮上的文字要用深色才够对比 */
-  --primary-foreground: #0d0a1f;
-  --secondary-foreground: #042f3a;
+  --primary-foreground: #1a1305;
+  --secondary-foreground: #042f2e;
 
   --hacket-surface: rgb(255 255 255 / 4%);
   --hacket-surface-strong: rgb(255 255 255 / 8%);
   --hacket-subtle: rgb(255 255 255 / 6%);
   --hacket-border: rgb(255 255 255 / 10%);
-  --hacket-border-hover: rgb(167 139 250 / 60%);
+  --hacket-border-hover: rgb(246 196 83 / 60%);
   --hacket-shine: rgb(255 255 255 / 16%);
   --hacket-grid: rgb(255 255 255 / 4%);
-  --hacket-aura-1: rgb(124 58 237 / 30%);
-  --hacket-aura-2: rgb(34 211 238 / 10%);
+  --hacket-aura-1: rgb(246 196 83 / 26%);
+  --hacket-aura-2: rgb(45 212 191 / 10%);
 
   --root-metal: #f6c453;
   --root-wood: #4ade80;

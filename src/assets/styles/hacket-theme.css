@@ -80,14 +80,9 @@
   background-color: color-mix(in srgb, var(--aw-color-primary) 32%, transparent);
 }
 
-/* 品牌印记：blog 的 Logo 和首页顶栏共用。图形由 BrandMark.astro 内联自 favicons/favicon.svg */
+/* 品牌印记：blog 的 Logo 和首页顶栏共用。图形是 favicons/basin.png，由 BrandMark.astro 经 astro:assets 输出成 img */
 .hacket-seal {
-  display: inline-flex;
+  display: block;
   width: 2rem;
   height: 2rem;
-}
-
-.hacket-seal > svg {
-  width: 100%;
-  height: 100%;
 }

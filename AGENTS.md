@@ -114,7 +114,9 @@ Fonts are handled by Astro's native **Fonts API**, configured in `astro.config.t
 
 ## Brand Icon
 
-`src/assets/favicons/favicon.svg` is the site icon: a treasure basin. `BrandMark.astro` inlines that same SVG as the logo mark in the blog header and the dashboard header, so the favicon and the logo cannot diverge. `favicon.ico` (16/32/48) and `apple-touch-icon.png` (180) are raster exports of it: regenerate them with `sharp` when the SVG changes. `safari-pinned-tab.svg` is the monochrome copy used by the `mask-icon` link.
+`src/assets/favicons/` holds the site icon, a treasure basin. `favicon.ico` (16/32/48) serves the browser tabs and `apple-touch-icon.png` (180) the iOS home screen. `safari-pinned-tab.svg` is the monochrome copy behind the `mask-icon` link. `basin.png` (128, transparent rounded corners) is the artwork that `BrandMark.astro` renders as the logo mark in the blog header and the dashboard header, through `astro:assets`. The files are exports of one artwork and are not generated from one another, so replace the whole set together.
+
+`public/site.webmanifest` and the three PNGs in `public/icons/` make the site installable (Android home screen, PWA). Chrome requires the manifest's `start_url` for that, so keep it. The manifest repeats the site name: update it when `site.name` changes.
 
 ## Third-party Scripts (Partytown)
 

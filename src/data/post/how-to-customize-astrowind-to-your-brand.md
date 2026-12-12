@@ -95,7 +95,7 @@ Keep the alignment classes so the logo sits correctly inside the header. If your
 
 ## Generate favicons and the social share image
 
-The favicons live in `src/assets/favicons/`: `favicon.ico`, `favicon.svg` and `apple-touch-icon.png`. Replace the files keeping the names. The default Open Graph image used when a page does not set its own is `src/assets/images/default.png` (1200 × 628); replace it too, or point `metadata.openGraph.images` in `config.yaml` at a different file. The `set-open-graph-image` skill in `.agents/skills/` has the details.
+The favicons live in `src/assets/favicons/`: `favicon.ico`, `basin.png` and `apple-touch-icon.png`. Replace the files keeping the names. The web app manifest in `public/site.webmanifest` repeats the site name for installed home screen icons, so update it together with `site.name`. The default Open Graph image used when a page does not set its own is `src/assets/images/default.png` (1200 × 628); replace it too, or point `metadata.openGraph.images` in `config.yaml` at a different file. The `set-open-graph-image` skill in `.agents/skills/` has the details.
 
 ## Header and footer
 

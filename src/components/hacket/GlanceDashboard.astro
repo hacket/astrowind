@@ -1,208 +1,199 @@
 ---
+import BrandMark from '~/components/BrandMark.astro';
 import navData from '~/data/hacket-nav.json';
 
 const { groups, items } = navData;
+const pinnedCount = items.filter((item) => item.pinned).length;
+// 「金 · 后端与开发」拆成两段，窄屏只显示「金」
+const tabs = groups.map((group) => {
+  const [element, name] = group.label.split(' · ');
+  const count = items.filter((item) => item.group === group.key).length;
+  return { ...group, element, name, count };
+});
 ---
 
-<div class="min-h-screen flex flex-col">
-  <!-- 极简顶栏 -->
-  <header
-    class="sticky top-0 z-40 border-b backdrop-blur-md"
-    style="background: color-mix(in srgb, var(--hacket-surface) 88%, transparent); border-color: var(--hacket-border);"
-  >
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
-        <span class="hacket-seal" aria-hidden="true">盆</span>
-        <span class="font-mono text-base font-bold tracking-tight text-heading">Hacket</span>
-        <span class="hidden sm:inline text-xs text-muted">· 极客聚宝仪表盘</span>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <button
-          type="button"
-          id="hk-theme-toggle"
-          class="px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition"
-          style="background: var(--hacket-subtle); border: 1px solid var(--hacket-border); color: var(--aw-color-text-heading);"
-        >
-          切换主题
-        </button>
-      </div>
+<div class="hk-page flex min-h-screen flex-col">
+  <header class="hk-header">
+    <div class="hk-container flex h-16 items-center justify-between gap-3">
+      <BrandMark />
+      <button type="button" id="hk-theme-toggle" class="hk-btn hk-btn--ghost" title="切换主题">深色</button>
     </div>
   </header>
 
-  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6 flex-1">
-    <!-- 顶部微件条：十二时辰状态 + 25m 极简专注 + 今日待办 -->
-    <section class="grid grid-cols-1 md:grid-cols-12 gap-4">
-      <!-- 1. 时辰与状态微件 -->
-      <div class="basin-card md:col-span-4 p-4 flex flex-col justify-between">
-        <div class="flex items-center justify-between text-[11px] font-mono text-muted">
-          <span>STATUS · HACKET</span>
-          <span style="color: var(--aw-color-secondary);">EDGE READY</span>
+  <main class="hk-container flex-1 space-y-8 py-8 md:py-10">
+    <section>
+      <h1 class="hk-title">聚宝盆 · 极客导航</h1>
+      <p class="hk-subtitle">金木水火土五系常用站点。输入即筛选，回车直达第一个匹配。</p>
+    </section>
+
+    <!-- 状态区：时辰钟、番茄钟、待办 -->
+    <section class="hk-status" aria-label="状态">
+      <div class="hk-card hk-clock-card col-span-12 lg:col-span-5">
+        <div class="hk-label">
+          <span>STATUS · 本地时间</span>
+          <span class="hk-live"><span class="hk-dot hk-dot--pulse" aria-hidden="true"></span>LIVE</span>
         </div>
-        <div class="my-2 flex items-baseline gap-2.5">
-          <span id="hk-clock" class="font-mono text-3xl font-bold tabular-nums text-heading">--:--</span>
-          <span id="hk-shichen" class="text-sm font-semibold" style="color: var(--aw-color-primary);">--</span>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <span id="hk-clock" class="hk-clock">--:--</span>
+          <span id="hk-shichen" class="hk-badge">--</span>
         </div>
-        <div id="hk-date" class="text-xs text-muted font-mono">----</div>
+        <div id="hk-date" class="font-mono text-xs text-muted">----</div>
       </div>
 
-      <!-- 2. 极简专注番茄微件 -->
-      <div class="basin-card md:col-span-3 p-4 flex flex-col justify-between">
-        <div class="flex items-center justify-between text-[11px] font-mono text-muted">
-          <span>FOCUS · 25M</span>
-          <span id="hk-pomo-state">待机</span>
+      <div class="hk-card col-span-12 md:col-span-6 lg:col-span-3">
+        <div class="hk-label">
+          <span>FOCUS · 25 分钟</span>
+          <span id="hk-pomo-state" class="text-secondary">待机</span>
         </div>
-        <div id="hk-pomo-time" class="font-mono text-2xl font-bold tabular-nums my-2 text-heading">25:00</div>
+        <div id="hk-pomo-time" class="hk-timer">25:00</div>
         <div class="flex items-center gap-2">
-          <button
-            type="button"
-            id="hk-pomo-toggle"
-            class="flex-1 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition"
-            style="background: var(--aw-color-primary); color: var(--primary-foreground);"
-          >
-            开始专注
-          </button>
-          <button
-            type="button"
-            id="hk-pomo-reset"
-            class="px-2.5 py-1.5 rounded-lg text-xs cursor-pointer transition text-muted"
-            style="background: var(--hacket-subtle); border: 1px solid var(--hacket-border);"
-          >
-            重置
-          </button>
+          <button type="button" id="hk-pomo-toggle" class="hk-btn hk-btn--primary flex-1">开始专注</button>
+          <button type="button" id="hk-pomo-reset" class="hk-btn hk-btn--ghost">重置</button>
         </div>
       </div>
 
-      <!-- 3. 今日待办微件（localStorage 持久化） -->
-      <div class="basin-card md:col-span-5 p-4 flex flex-col justify-between gap-2">
-        <div class="flex items-center justify-between text-[11px] font-mono text-muted">
-          <span>TODAY · 待办清单</span>
+      <div class="hk-card col-span-12 md:col-span-6 lg:col-span-4">
+        <div class="hk-label">
+          <span>TODAY · 待办</span>
           <span id="hk-todo-count">0 / 0</span>
         </div>
-        <ul id="hk-todo-list" class="space-y-1 text-xs max-h-24 overflow-y-auto"></ul>
-        <form id="hk-todo-form" class="flex items-center gap-2 pt-1">
+        <ul id="hk-todo-list" class="hk-todo-list"></ul>
+        <form id="hk-todo-form" class="flex items-center gap-2">
           <input
             id="hk-todo-input"
             type="text"
-            placeholder="添加今日待办，按 Enter 录入..."
-            class="flex-1 px-2.5 py-1 rounded-md text-xs outline-none"
-            style="background: var(--hacket-subtle); border: 1px solid var(--hacket-border); color: var(--aw-color-text-heading);"
+            class="hk-input"
+            placeholder="添加今日待办，回车录入"
+            aria-label="添加今日待办"
           />
-          <button
-            type="submit"
-            class="px-2.5 py-1 rounded-md text-xs font-semibold cursor-pointer"
-            style="background: var(--hacket-subtle); border: 1px solid var(--hacket-border); color: var(--aw-color-primary);"
-          >
-            +
-          </button>
+          <button type="submit" class="hk-btn hk-btn--ghost hk-btn--sm" aria-label="添加待办">+</button>
         </form>
       </div>
     </section>
 
-    <!-- 搜索与引擎直达条 -->
-    <section class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-      <form
-        id="hk-search-form"
-        class="flex-1 flex items-center gap-2.5 px-3.5 py-2 rounded-xl"
-        style="background: var(--hacket-surface); border: 1px solid var(--hacket-border);"
-      >
-        <span class="font-mono text-xs font-bold shrink-0" style="color: var(--aw-color-primary);">⌘K</span>
+    <!-- 搜索条：站内筛选，或切到 Google、GitHub、B站 -->
+    <section class="flex flex-col gap-3 sm:flex-row" aria-label="搜索">
+      <form id="hk-search-form" class="hk-search" role="search">
+        <svg
+          class="hk-search-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
         <input
           id="hk-search-input"
           type="text"
           autocomplete="off"
-          placeholder="输入关键词实时筛选书签，按 Enter 直达首个匹配..."
-          class="flex-1 bg-transparent text-sm outline-none text-heading"
+          class="hk-search-input"
+          placeholder="筛选导航，回车直达"
+          aria-label="筛选导航或搜索"
         />
-        <button
-          type="button"
-          id="hk-search-clear"
-          class="hidden text-xs px-2 py-0.5 rounded cursor-pointer text-muted"
-          style="background: var(--hacket-subtle);"
+        <button type="button" id="hk-search-clear" class="hk-btn hk-btn--ghost hk-btn--sm hidden" aria-label="清空搜索"
+          >清空</button
         >
-          清空
-        </button>
+        <span class="hk-kbd hidden md:inline-flex" aria-hidden="true">Ctrl K</span>
       </form>
-
-      <div
-        id="hk-engine-bar"
-        class="inline-flex items-center gap-1 p-1 rounded-xl text-xs font-medium shrink-0"
-        style="background: var(--hacket-surface); border: 1px solid var(--hacket-border);"
-      >
-        <button type="button" data-eng="local" class="px-2.5 py-1 rounded-lg cursor-pointer transition">站内</button>
-        <button type="button" data-eng="google" class="px-2.5 py-1 rounded-lg cursor-pointer transition">Google</button>
-        <button type="button" data-eng="github" class="px-2.5 py-1 rounded-lg cursor-pointer transition">GitHub</button>
-        <button type="button" data-eng="bilibili" class="px-2.5 py-1 rounded-lg cursor-pointer transition">B站</button>
+      <div id="hk-engine-bar" class="hk-seg" role="group" aria-label="回车搜索用的引擎">
+        <button type="button" data-eng="local" class="hk-seg-btn flex-1 sm:flex-none" aria-pressed="true">站内</button>
+        <button type="button" data-eng="google" class="hk-seg-btn flex-1 sm:flex-none" aria-pressed="false"
+          >Google</button
+        >
+        <button type="button" data-eng="github" class="hk-seg-btn flex-1 sm:flex-none" aria-pressed="false"
+          >GitHub</button
+        >
+        <button type="button" data-eng="bilibili" class="hk-seg-btn flex-1 sm:flex-none" aria-pressed="false"
+          >B站</button
+        >
       </div>
     </section>
 
-    <!-- 五系杂灵根分组筛选 + 高密度导航网格 -->
-    <section class="space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div id="hk-group-tabs" class="flex flex-wrap items-center gap-1.5 text-xs font-medium">
-          <button type="button" data-group="all" class="px-3 py-1.5 rounded-lg cursor-pointer transition">
-            全部 ({items.length})
+    <!-- 导航区：lg 起分组在左侧，窄屏是贴着屏幕两边横滑的一行 -->
+    <section class="flex flex-col gap-4 lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-8" aria-label="导航入口">
+      <div class="lg:sticky lg:top-24 lg:self-start">
+        <div id="hk-group-tabs" class="hk-tabs max-lg:-mx-6 max-lg:px-6" role="group" aria-label="按分组筛选">
+          <button type="button" data-group="all" class="hk-tab" aria-pressed="true">
+            <span>全部</span>
+            <span class="hk-tab-count">{items.length}</span>
           </button>
-          <button type="button" data-group="pinned" class="px-3 py-1.5 rounded-lg cursor-pointer transition">
-            ★ 本命常用
+          <button type="button" data-group="pinned" class="hk-tab" aria-pressed="false">
+            <span>★ 常用</span>
+            <span class="hk-tab-count">{pinnedCount}</span>
           </button>
           {
-            groups.map((g) => (
+            tabs.map((tab) => (
               <button
                 type="button"
-                data-group={g.key}
-                class="px-3 py-1.5 rounded-lg cursor-pointer inline-flex items-center gap-1.5 transition"
+                data-group={tab.key}
+                class="hk-tab"
+                style={`--t: var(${tab.colorVar});`}
+                aria-pressed="false"
               >
-                <span class="w-1.5 h-1.5 rounded-full" style={`background: var(${g.colorVar});`} />
-                <span>{g.label}</span>
+                <span class="hk-dot" aria-hidden="true" />
+                <span>{tab.element}</span>
+                <span class="hk-tab-name">{tab.name}</span>
+                <span class="hk-tab-count">{tab.count}</span>
               </button>
             ))
           }
         </div>
-        <span class="text-xs font-mono text-muted">
-          显示 <strong id="hk-visible-count" class="text-heading">{items.length}</strong> 项
-        </span>
       </div>
 
-      <div id="hk-nav-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        {
-          items.map((item) => {
-            const g = groups.find((x) => x.key === item.group) || groups[0];
-            return (
-              <a
-                href={item.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-nav-item
-                data-group={item.group}
-                data-pinned={item.pinned ? '1' : '0'}
-                data-search={`${item.name} ${item.desc} ${item.url} ${item.glyph}`.toLowerCase()}
-                class="basin-card p-3.5 flex items-center gap-3 no-underline"
-              >
-                <span
-                  class="w-9 h-9 rounded-lg font-mono text-xs font-bold flex items-center justify-center shrink-0"
-                  style={`color: var(${g.colorVar}); background: color-mix(in srgb, var(${g.colorVar}) 12%, transparent); border: 1px solid color-mix(in srgb, var(${g.colorVar}) 32%, transparent);`}
+      <div class="min-w-0 space-y-4">
+        <div class="flex items-center justify-between gap-3">
+          <h2 class="text-sm font-semibold text-heading">导航入口</h2>
+          <span class="font-mono text-xs text-muted">
+            显示 <strong id="hk-visible-count" class="font-semibold text-heading">{items.length}</strong> 项
+          </span>
+        </div>
+
+        <div id="hk-nav-grid" class="hk-grid">
+          {
+            items.map((item) => {
+              const group = groups.find((g) => g.key === item.group) || groups[0];
+              return (
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-nav-item
+                  data-group={item.group}
+                  data-pinned={item.pinned ? '1' : '0'}
+                  data-search={`${item.name} ${item.desc} ${item.url} ${item.glyph}`.toLowerCase()}
+                  class="hk-tile"
+                  style={`--g: var(${group.colorVar});`}
                 >
-                  {item.glyph}
-                </span>
-                <div class="min-w-0 flex-1">
-                  <div class="flex items-center gap-1.5">
-                    <span class="text-sm font-semibold truncate text-heading">{item.name}</span>
-                    {item.pinned && (
-                      <span class="text-[10px]" style="color: var(--aw-color-primary);" title="本命常用">
-                        ★
-                      </span>
-                    )}
-                  </div>
-                  <p class="text-xs truncate text-muted mt-0.5">{item.desc}</p>
-                </div>
-              </a>
-            );
-          })
-        }
-      </div>
+                  <span class="hk-tile-glyph" aria-hidden="true">
+                    {item.glyph}
+                  </span>
+                  <span class="hk-tile-body">
+                    <span class="hk-tile-name">
+                      <span class="truncate">{item.name}</span>
+                      {item.pinned && (
+                        <span class="hk-pin" title="常用">
+                          ★
+                        </span>
+                      )}
+                    </span>
+                    <span class="hk-tile-desc">{item.desc}</span>
+                  </span>
+                  <span class="hk-tile-arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </a>
+              );
+            })
+          }
+        </div>
 
-      <div id="hk-empty" class="hidden py-10 text-center text-sm text-muted">未找到匹配的导航入口</div>
+        <div id="hk-empty" class="hk-card items-center py-10 text-center text-sm text-muted">未找到匹配的导航入口</div>
+      </div>
     </section>
   </main>
 </div>

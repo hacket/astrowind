@@ -1,119 +1,93 @@
-/* Hacket · 聚宝仙盆极客仪表盘主题（独立文件，便于上游 AstroWind 无冲突合并） */
+/* Hacket · 聚宝盆极客导航主题（独立文件，便于上游 AstroWind 无冲突合并）。
+   这里只放 token 和品牌印记。首页组件样式在 hacket-dashboard.css、hacket-widgets.css、hacket-nav.css。 */
 
 :root {
+  /* 亮色：冷灰底，紫罗兰强调（WCAG AA） */
   --aw-font-sans: var(--font-inter), 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
   --aw-font-serif: 'Noto Serif SC', 'Songti SC', 'STSong', Georgia, serif;
-  --aw-font-heading: 'Noto Serif SC', var(--font-inter), 'PingFang SC', serif;
-  --aw-font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --aw-font-heading: var(--font-inter), 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --aw-font-mono: var(--font-jetbrains-mono, ui-monospace), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* 亮色：宣纸丹书（WCAG AA+） */
-  --aw-color-primary: rgb(154 91 19); /* #9A5B13 赤铜金 */
-  --aw-color-secondary: rgb(15 110 103); /* #0F6E67 黛玉青 */
-  --aw-color-accent: rgb(180 35 24); /* #B42318 朱砂印 */
-  --aw-color-link: rgb(15 110 103);
+  --aw-color-primary: rgb(124 58 237); /* #7C3AED 紫罗兰 */
+  --aw-color-secondary: rgb(14 116 144); /* #0E7490 青 */
+  --aw-color-accent: rgb(190 18 60); /* #BE123C 玫红 */
+  --aw-color-link: rgb(109 40 217); /* #6D28D9 */
 
-  --aw-color-text-heading: rgb(29 24 19);
-  --aw-color-text-default: rgb(46 39 20);
-  --aw-color-text-muted: rgb(99 89 77);
-  --aw-color-bg-page: rgb(247 244 236);
-  --aw-color-bg-page-dark: rgb(17 15 13);
+  --aw-color-text-heading: rgb(15 23 42);
+  --aw-color-text-default: rgb(51 65 85);
+  --aw-color-text-muted: rgb(91 103 121);
+  --aw-color-bg-page: rgb(238 241 248);
+  --aw-color-bg-page-dark: rgb(7 10 18);
 
-  --primary-foreground: #fffaf0;
-  --secondary-foreground: #f0fdfa;
+  --primary-foreground: #ffffff;
+  --secondary-foreground: #ffffff;
 
-  --hacket-surface: #fffdfa;
-  --hacket-subtle: #efeae0;
-  --hacket-border: #dfd8ca;
-  --hacket-border-hover: #c59b52;
+  /* 玻璃面：半透明，叠在页面光斑和网格上 */
+  --hacket-surface: rgb(255 255 255 / 70%);
+  --hacket-surface-strong: rgb(255 255 255 / 92%);
+  --hacket-subtle: rgb(15 23 42 / 5%);
+  --hacket-border: rgb(15 23 42 / 10%);
+  --hacket-border-hover: rgb(124 58 237 / 55%);
+  --hacket-shine: rgb(255 255 255 / 90%);
+  --hacket-grid: rgb(15 23 42 / 5%);
+  --hacket-aura-1: rgb(124 58 237 / 16%);
+  --hacket-aura-2: rgb(34 211 238 / 14%);
 
-  --root-metal: #8c580a;
-  --root-wood: #1e6b45;
-  --root-water: #175cd3;
-  --root-fire: #b42318;
-  --root-earth: #6f4e37;
+  /* 五行：金木水火土。hacket-nav.json 的 colorVar 按名字引用 */
+  --root-metal: #8f5d06;
+  --root-wood: #157038;
+  --root-water: #0369a1;
+  --root-fire: #be123c;
+  --root-earth: #9a3412;
 }
 
 .dark {
-  /* 暗色：玄铜鎏金（WCAG AA+） */
-  --aw-color-primary: rgb(226 178 89); /* #E2B259 鎏金 */
-  --aw-color-secondary: rgb(79 209 197); /* #4FD1C5 灵玉青 */
-  --aw-color-accent: rgb(240 100 89); /* #F06459 丹砂 */
-  --aw-color-link: rgb(79 209 197);
+  /* 暗色：深空蓝底，霓虹强调（WCAG AA） */
+  --aw-color-primary: rgb(167 139 250); /* #A78BFA */
+  --aw-color-secondary: rgb(34 211 238); /* #22D3EE */
+  --aw-color-accent: rgb(251 113 133); /* #FB7185 */
+  --aw-color-link: rgb(167 139 250);
 
-  --aw-color-text-heading: rgb(245 239 230);
-  --aw-color-text-default: rgb(223 215 203);
-  --aw-color-text-muted: rgb(164 152 136);
-  --aw-color-bg-page: rgb(17 15 13);
+  --aw-color-text-heading: rgb(241 244 251);
+  --aw-color-text-default: rgb(182 190 210);
+  --aw-color-text-muted: rgb(127 136 158);
+  --aw-color-bg-page: rgb(7 10 18);
 
-  /* 修正 shadcn.css 暗色鎏金主按钮对比度 */
-  --primary-foreground: #110f0d;
-  --secondary-foreground: #071b1a;
+  /* 强调色是亮色，按钮上的文字要用深色才够对比 */
+  --primary-foreground: #0d0a1f;
+  --secondary-foreground: #042f3a;
 
-  --hacket-surface: #191613;
-  --hacket-subtle: #231f1a;
-  --hacket-border: #302a23;
-  --hacket-border-hover: #b88b3b;
+  --hacket-surface: rgb(255 255 255 / 4%);
+  --hacket-surface-strong: rgb(255 255 255 / 8%);
+  --hacket-subtle: rgb(255 255 255 / 6%);
+  --hacket-border: rgb(255 255 255 / 10%);
+  --hacket-border-hover: rgb(167 139 250 / 60%);
+  --hacket-shine: rgb(255 255 255 / 16%);
+  --hacket-grid: rgb(255 255 255 / 4%);
+  --hacket-aura-1: rgb(124 58 237 / 30%);
+  --hacket-aura-2: rgb(34 211 238 / 10%);
 
-  --root-metal: #f0b954;
-  --root-wood: #52c98a;
-  --root-water: #66b2ff;
-  --root-fire: #f47b6a;
-  --root-earth: #c8a27a;
+  --root-metal: #f6c453;
+  --root-wood: #4ade80;
+  --root-water: #38bdf8;
+  --root-fire: #fb7185;
+  --root-earth: #d4a373;
+
+  color-scheme: dark;
 }
 
 ::selection {
-  background-color: color-mix(in srgb, var(--aw-color-primary) 24%, transparent);
+  background-color: color-mix(in srgb, var(--aw-color-primary) 32%, transparent);
 }
 
+/* 品牌印记：blog 的 Logo 和首页顶栏共用。图形由 BrandMark.astro 内联自 favicons/favicon.svg */
 .hacket-seal {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.35rem;
-  height: 1.35rem;
-  border-radius: 0.25rem;
-  background-color: var(--aw-color-accent);
-  color: #fffaf0;
-  font-family: var(--aw-font-serif);
-  font-size: 0.72rem;
-  font-weight: 700;
-  line-height: 1;
+  width: 2rem;
+  height: 2rem;
 }
 
-.basin-card {
-  position: relative;
-  overflow: hidden;
-  background-color: var(--hacket-surface);
-  border: 1px solid var(--hacket-border);
-  border-radius: 0.75rem;
-  transition:
-    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 180ms ease;
-}
-
-.basin-card::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--aw-color-primary), var(--aw-color-secondary));
-  opacity: 0;
-  transition: opacity 200ms ease;
-}
-
-.basin-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--hacket-border-hover);
-}
-
-.basin-card:hover::before {
-  opacity: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .basin-card,
-  .basin-card::before {
-    transition: none;
-    transform: none;
-  }
+.hacket-seal > svg {
+  width: 100%;
+  height: 100%;
 }

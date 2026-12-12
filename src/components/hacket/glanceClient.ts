@@ -21,19 +21,13 @@ function initHacketDashboard(): void {
   const countEl = document.getElementById('hk-visible-count');
   const emptyEl = document.getElementById('hk-empty');
 
+  // 选中态只写 aria-pressed，样式在 hacket-widgets.css 和 hacket-nav.css 里
   const syncPills = () => {
     document.querySelectorAll<HTMLButtonElement>('#hk-group-tabs [data-group]').forEach((b) => {
-      const act = b.dataset.group === activeGroup;
-      b.style.background = act ? 'color-mix(in srgb, var(--aw-color-primary) 15%, transparent)' : 'transparent';
-      b.style.color = act ? 'var(--aw-color-primary)' : 'var(--aw-color-text-muted)';
-      b.style.border = act
-        ? '1px solid color-mix(in srgb, var(--aw-color-primary) 42%, transparent)'
-        : '1px solid transparent';
+      b.setAttribute('aria-pressed', String(b.dataset.group === activeGroup));
     });
     document.querySelectorAll<HTMLButtonElement>('#hk-engine-bar [data-eng]').forEach((b) => {
-      const act = b.dataset.eng === engine;
-      b.style.background = act ? 'var(--aw-color-primary)' : 'transparent';
-      b.style.color = act ? 'var(--primary-foreground)' : 'var(--aw-color-text-muted)';
+      b.setAttribute('aria-pressed', String(b.dataset.eng === engine));
     });
   };
 

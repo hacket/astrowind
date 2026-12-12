@@ -1,0 +1,11 @@
+---
+import { SITE } from 'astrowind:config';
+import brandIcon from '~/assets/favicons/favicon.svg?raw';
+---
+
+<span class="inline-flex items-center gap-2 whitespace-nowrap">
+  <span class="hacket-seal" set:html={brandIcon} aria-hidden="true" />
+  <span class="font-mono text-xl md:text-lg font-bold tracking-tight text-heading">
+    {SITE?.name || 'Hacket'}
+  </span>
+</span>

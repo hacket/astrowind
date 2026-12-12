@@ -28,15 +28,18 @@ Before implementing a project-specific task (disabling the blog, Open Graph imag
 
 ```
 src/
-  assets/styles/tailwind.css   # Tailwind v4 config (themes, utilities, plugins)
+  assets/styles/tailwind.css      # Tailwind v4 config (themes, utilities, plugins)
+  assets/styles/hacket-theme.css  # Hacket theme: CSS variables for colors and fonts
+  assets/styles/hacket-*.css      # Hacket homepage components: dashboard shell, widgets, nav
   components/
     common/        # Shared: Image, Metadata, Analytics, ToggleTheme
     ui/            # Primitives: Button, Form, Headline, Timeline, WidgetWrapper
     widgets/       # Page sections: Hero, Features, Bento, Pricing, Comparison, FAQs, Team, Gallery…
     blog/          # Blog: SinglePost, List, Pagination, Tags
-    CustomStyles.astro  # CSS variables for colors and fonts
+    hacket/        # Homepage: GlanceDashboard.astro and its client scripts
   content.config.ts    # Content Collections schema (Astro 5+ location)
   data/post/           # Blog posts (.md, .mdx)
+  data/hacket-nav.json # Homepage navigation: groups and items
   layouts/             # Layout.astro, PageLayout.astro, MarkdownLayout.astro
   pages/               # File-based routing
   utils/               # blog.ts, images.ts, permalinks.ts, frontmatter.ts
@@ -69,7 +72,11 @@ Configuration is CSS-first in `src/assets/styles/tailwind.css`:
 - **Plugins:** `@plugin "@tailwindcss/typography"`
 - **Custom variant:** `@custom-variant intersect (&:not([no-intersect]))`
 
-CSS variables for colors/fonts are defined in `src/components/CustomStyles.astro` with light/dark theme variants.
+CSS variables for colors/fonts are defined in `src/assets/styles/hacket-theme.css` with light/dark theme variants. `tailwind.css` imports it right after `shadcn.css`; keep that order, because it overrides `--primary-foreground` at the same specificity.
+
+The default colour mode is `ui.theme` in `src/config.yaml` (currently `dark`). Visitors can still switch with the theme toggle.
+
+**Hacket homepage:** the component classes (`.hk-*`) live in `hacket-dashboard.css` (page shell, cards, buttons), `hacket-widgets.css` (clock, pomodoro, todos, search) and `hacket-nav.css` (group tabs, link tiles). `tailwind.css` imports them into `@layer components`, so single-class utilities such as `hidden` and `flex-1` keep overriding them.
 
 The Vite plugin `@tailwindcss/vite` is configured in `astro.config.ts` (not as an Astro integration).
 
@@ -103,7 +110,11 @@ Hero images use `loading="eager"` and `fetchpriority="high"`.
 
 ## Fonts
 
-Fonts are handled by Astro's native **Fonts API**, configured in `astro.config.ts` under the `fonts` key (provider, family, `cssVariable`) and injected via the `<Font />` component in `src/layouts/Layout.astro`. Astro self-hosts, subsets, preloads, and generates metric-adjusted fallbacks. To change the typeface, edit the `fonts` entry and point `--aw-font-*` in `CustomStyles.astro` at the new `cssVariable`.
+Fonts are handled by Astro's native **Fonts API**, configured in `astro.config.ts` under the `fonts` key (provider, family, `cssVariable`) and injected via the `<Font />` component in `src/layouts/Layout.astro`. Astro self-hosts, subsets, preloads, and generates metric-adjusted fallbacks. The site ships Inter (UI text) and JetBrains Mono (numerals, labels, code; exposed as the `font-mono` utility). To change the typeface, edit the `fonts` entry and point `--aw-font-*` in `hacket-theme.css` at the new `cssVariable`.
+
+## Brand Icon
+
+`src/assets/favicons/favicon.svg` is the site icon: a treasure basin. `BrandMark.astro` inlines that same SVG as the logo mark in the blog header and the dashboard header, so the favicon and the logo cannot diverge. `favicon.ico` (16/32/48) and `apple-touch-icon.png` (180) are raster exports of it: regenerate them with `sharp` when the SVG changes. `safari-pinned-tab.svg` is the monochrome copy used by the `mask-icon` link.
 
 ## Third-party Scripts (Partytown)
 

@@ -5,6 +5,16 @@
 /* shadcn/ui-compatible tokens derived from the --aw-* variables. */
 @import './shadcn.css';
 
+/* Hacket theme tokens (--aw-*, --hacket-*, --root-*). Keep this import after
+   shadcn.css: it overrides --primary-foreground at the same specificity. */
+@import './hacket-theme.css';
+
+/* Hacket dashboard components. `layer(components)` keeps single-class utilities
+   such as `hidden` and `flex-1` above these rules. */
+@import './hacket-dashboard.css' layer(components);
+@import './hacket-widgets.css' layer(components);
+@import './hacket-nav.css' layer(components);
+
 @variant dark (&:where(.dark, .dark *));
 
 @custom-variant intersect (&:not([no-intersect]));
@@ -23,6 +33,7 @@
     'Segoe UI Symbol', 'Noto Color Emoji';
   --font-serif: var(--aw-font-serif, ui-serif), ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
   --font-heading: var(--aw-font-heading, ui-sans-serif), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--aw-font-mono, ui-monospace), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --animate-fade: fadeInUp 0.5s both;
 
@@ -59,7 +70,7 @@
 }
 
 @utility btn-primary {
-  @apply btn font-semibold bg-primary text-white border-primary hover:bg-secondary hover:border-secondary hover:text-white dark:text-white dark:bg-primary dark:border-primary dark:hover:border-secondary dark:hover:bg-secondary;
+  @apply btn font-semibold bg-primary text-primary-foreground border-primary hover:bg-secondary hover:border-secondary hover:text-secondary-foreground dark:bg-primary dark:border-primary dark:hover:border-secondary dark:hover:bg-secondary;
 }
 
 @utility btn-secondary {
@@ -121,7 +132,7 @@
 
 /* Current page in the header navigation (set server-side in Header.astro and
    kept in sync on client-side navigations). Override --aw-color-link in
-   CustomStyles.astro to change the colour. */
+   hacket-theme.css to change the colour. */
 #header nav .aw-link-active {
   @apply text-link;
 }

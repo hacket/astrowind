@@ -49,7 +49,8 @@ export function initGlanceWidgets(): () => void {
   const themeBtn = document.getElementById('hk-theme-toggle');
   const syncThemeText = () => {
     const isDark = document.documentElement.classList.contains('dark');
-    if (themeBtn) themeBtn.textContent = isDark ? '亮色 · 宣纸' : '暗色 · 鎏金';
+    // 按钮文字是当前主题
+    if (themeBtn) themeBtn.textContent = isDark ? '深色' : '浅色';
   };
   syncThemeText();
   themeBtn?.addEventListener('click', () => {
@@ -140,12 +141,12 @@ export function initGlanceWidgets(): () => void {
     todoList.innerHTML = todos
       .map(
         (t, i) => `
-          <li class="flex items-center justify-between gap-2">
-            <button type="button" data-todo-toggle="${i}" class="flex items-center gap-1.5 text-left truncate cursor-pointer flex-1" style="color: ${t.done ? 'var(--aw-color-text-muted)' : 'var(--aw-color-text-heading)'}; text-decoration: ${t.done ? 'line-through' : 'none'};">
-              <span class="font-mono" style="color: var(--aw-color-primary);">${t.done ? '[✓]' : '[ ]'}</span>
-              <span class="truncate">${escapeHtml(t.text)}</span>
+          <li class="hk-todo">
+            <button type="button" data-todo-toggle="${i}" class="hk-todo-toggle${t.done ? ' hk-todo-toggle--done' : ''}" aria-pressed="${t.done}">
+              <span class="hk-todo-box" aria-hidden="true">${t.done ? '✓' : ''}</span>
+              <span class="hk-todo-text">${escapeHtml(t.text)}</span>
             </button>
-            <button type="button" data-todo-del="${i}" class="text-[10px] text-muted hover:opacity-100 opacity-50 px-1 cursor-pointer">×</button>
+            <button type="button" data-todo-del="${i}" class="hk-todo-del" aria-label="删除这条待办">×</button>
           </li>`
       )
       .join('');

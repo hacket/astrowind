@@ -7,7 +7,7 @@
  * `bg-background`, `text-foreground`, `border-border`, `ring-ring`, etc.
  *
  * This file derives those variables from AstroWind's own `--aw-*` tokens
- * (see `src/components/CustomStyles.astro`), so re-theming AstroWind also
+ * (see `src/assets/styles/hacket-theme.css`), so re-theming AstroWind also
  * re-themes any shadcn-style component you drop in. Dark mode works through
  * the same `.dark` class AstroWind already toggles.
  *

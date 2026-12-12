@@ -1,10 +1,7 @@
 ---
-import { SITE } from 'astrowind:config';
+import BrandMark from '~/components/BrandMark.astro';
 ---
 
 <span class="inline-flex items-center gap-2 self-center ml-1 rtl:ml-0 rtl:mr-1 whitespace-nowrap">
-  <span class="hacket-seal" aria-hidden="true">盆</span>
-  <span class="font-mono text-xl md:text-lg font-bold tracking-tight text-heading">
-    {SITE?.name || 'Hacket'}
-  </span>
+  <BrandMark />
 </span>

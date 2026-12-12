@@ -7,10 +7,6 @@ const TODO_KEY = 'hacket_glance_todos_v1';
 const POMO_TOTAL = 25 * 60;
 const SHICHEN_LIST = ['子时', '丑时', '寅时', '卯时', '辰时', '巳时', '午时', '未时', '申时', '酉时', '戌时', '亥时'];
 const WEEK_LIST = ['日', '一', '二', '三', '四', '五', '六'];
-const DEFAULT_TODOS: TodoItem[] = [
-  { text: '整理 hacket-nav.json 常用入口', done: false },
-  { text: '部署到 Cloudflare Workers / Pages', done: false },
-];
 
 function escapeHtml(text: string): string {
   return text.replace(
@@ -25,15 +21,16 @@ function loadTodos(): TodoItem[] {
     if (saved) {
       const parsed: unknown = JSON.parse(saved);
       if (Array.isArray(parsed)) {
-        return parsed.filter((item): item is TodoItem =>
-          Boolean(item && typeof item === 'object' && typeof (item as TodoItem).text === 'string')
-        );
+        // 只保留合法条目，并把 done 归一成布尔值
+        return parsed
+          .filter((item) => Boolean(item && typeof item === 'object' && typeof (item as TodoItem).text === 'string'))
+          .map((item) => ({ text: (item as TodoItem).text, done: (item as TodoItem).done === true }));
       }
     }
   } catch {
     // Ignore storage read failure in restricted browser contexts.
   }
-  return DEFAULT_TODOS.map((item) => ({ ...item }));
+  return [];
 }
 
 function saveTodos(todos: TodoItem[]): void {
@@ -49,8 +46,12 @@ export function initGlanceWidgets(): () => void {
   const themeBtn = document.getElementById('hk-theme-toggle');
   const syncThemeText = () => {
     const isDark = document.documentElement.classList.contains('dark');
-    // 按钮文字是当前主题
-    if (themeBtn) themeBtn.textContent = isDark ? '深色' : '浅色';
+    // 按钮文字和无障碍名称都标明当前主题
+    const name = isDark ? '深色' : '浅色';
+    if (themeBtn) {
+      themeBtn.textContent = name;
+      themeBtn.setAttribute('aria-label', `切换主题，当前是${name}`);
+    }
   };
   syncThemeText();
   themeBtn?.addEventListener('click', () => {

@@ -40,6 +40,14 @@
   background-clip: text;
 }
 
+/* Windows 高对比度模式会去掉背景，渐变文字会变成透明 */
+@media (forced-colors: active) {
+  .hk-clock {
+    background: none;
+    color: CanvasText;
+  }
+}
+
 /* 时辰胶囊 */
 .hk-badge {
   display: inline-flex;
@@ -63,16 +71,28 @@
   letter-spacing: 0.08em;
 }
 
+/* 只动 transform 和 opacity，交给合成器，不触发重绘 */
 .hk-dot--pulse {
+  position: relative;
+}
+
+.hk-dot--pulse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--t);
   animation: hk-pulse 2s ease-out infinite;
 }
 
 @keyframes hk-pulse {
   0% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--t) 60%, transparent);
+    opacity: 0.6;
+    transform: scale(1);
   }
   100% {
-    box-shadow: 0 0 0 0.5rem transparent;
+    opacity: 0;
+    transform: scale(3);
   }
 }
 
@@ -96,6 +116,7 @@
   gap: 0.25rem;
   max-height: 6.5rem;
   overflow-y: auto;
+  scrollbar-width: thin;
 }
 
 .hk-todo-list:empty::before {
@@ -235,6 +256,7 @@
 /* 引擎切换：分段按钮。选中态由 glanceClient.ts 写 aria-pressed */
 .hk-seg {
   display: inline-flex;
+  align-items: center;
   gap: 0.25rem;
   padding: 0.25rem;
   border: 1px solid var(--hacket-border);
@@ -267,6 +289,5 @@
 .hk-seg-btn[aria-pressed='true'] {
   background: var(--aw-color-primary);
   color: var(--primary-foreground);
-  font-weight: 600;
   box-shadow: 0 4px 16px -6px var(--aw-color-primary);
 }

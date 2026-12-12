@@ -33,7 +33,7 @@ Five top-level items at ~0.94 rem need about 470 px. If you add items, either sh
 
 - Server side: `isActive(href)` compares paths without trailing slashes (works with `trailingSlash: true` and `base`).
 - Client side: `updateActiveLinks()` re-applies `aw-link-active` after view transitions and ignores anchor-only links (`#`, `/#features`).
-- Colour: `#header nav .aw-link-active` uses the `link` token → `--aw-color-link` (defaults to `--aw-color-primary`). Set `--aw-color-link` in `src/components/CustomStyles.astro` to change it.
+- Colour: `#header nav .aw-link-active` uses the `link` token → `--aw-color-link` (defaults to `--aw-color-primary`). Set `--aw-color-link` in `src/assets/styles/hacket-theme.css` to change it.
 
 ## Dropdown surface
 

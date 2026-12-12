@@ -4,11 +4,11 @@ Out of the box the template emits `BlogPosting` and `BreadcrumbList` on every bl
 
 ## What the home page ships
 
-`src/pages/index.astro` emits `WebSite` and `Organization` JSON-LD through the layout's `head` slot, built only from `src/config.yaml` (`site.name`, `site.site`, the X handle in `metadata.twitter`), so nothing there needs replacing. Extend the `structuredData` array in that file to add a description, a logo of your own, more `sameAs` profiles or contact data.
+`src/pages/index.astro` is the Hacket dashboard and currently emits no JSON-LD. A `WebSite` object built only from `src/config.yaml` (`site.name`, `site.site`) would be the natural addition. Render it with `StructuredData` through the layout's `head` slot, as shown under "Per page" below.
 
 ## Site-wide (Organization / WebSite)
 
-The home page already emits `WebSite` (with an `Organization` publisher) from `site.name` and `site.site`. To add an `Organization` with logo, social profiles or contact data, extend the `structuredData` array in `src/pages/index.astro`; to emit something on every page, render `StructuredData` inside `src/layouts/Layout.astro` next to the `head` slot.
+There is no site-wide schema yet. To emit one on every page, render `StructuredData` inside `src/layouts/Layout.astro` next to the `head` slot; to emit it on one page only, follow "Per page".
 
 ## Per page
 

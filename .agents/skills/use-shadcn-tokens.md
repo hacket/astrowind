@@ -1,6 +1,6 @@
 # Use shadcn/ui Tokens and Components
 
-AstroWind ships the CSS variables shadcn/ui components rely on, derived from the theme in `src/components/CustomStyles.astro`. File: `src/assets/styles/shadcn.css` (imported by `src/assets/styles/tailwind.css`).
+AstroWind ships the CSS variables shadcn/ui components rely on, derived from the theme in `src/assets/styles/hacket-theme.css`. File: `src/assets/styles/shadcn.css` (imported by `src/assets/styles/tailwind.css`).
 
 ## What already works
 

@@ -1,5 +1,7 @@
 # Write a Landing Page
 
+> The template's demo pages (`src/pages/homes/`, `src/pages/landing/` and the `contact`, `pricing`, `services` and `about` pages) were removed from this repository. The widgets they demonstrated are still in `src/components/widgets/`; references to those pages below describe the upstream template.
+
 The six pages in `src/pages/landing/` are worked examples of the six common landing page types. Copy the closest one rather than starting from a blank file.
 
 | Type            | File                    | Job of the page                               | Sections that matter most                                |

@@ -1,5 +1,7 @@
 # Configure the Contact Form
 
+> The template's demo pages (`src/pages/homes/`, `src/pages/landing/` and the `contact`, `pricing`, `services` and `about` pages) were removed from this repository. The widgets they demonstrated are still in `src/components/widgets/`; references to those pages below describe the upstream template.
+
 `src/components/ui/Form.astro` (used by `src/components/widgets/Contact.astro` on `/contact`) renders the markup only. It ships **without** `action`/`method` on purpose: the template does not know where your submissions should go, so until you configure it the browser performs a GET to the same page and nothing is stored.
 
 ## Steps

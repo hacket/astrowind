@@ -6,7 +6,7 @@ Before writing a new widget, check `use-widgets.md`: the catalogue covers most m
 
 1. Create `src/components/widgets/MyWidget.astro`.
 2. Add a `MyWidget` interface to `src/types.d.ts` that extends `Omit<Headline, 'classes'>, Widget` (or only `Widget` if the section has no headline).
-3. Use the widget on a real page of the demo so it is visible and tested.
+3. Use the widget on a real page so it is visible and tested.
 4. Run `npm run build && npm run check` and look at the section in light and dark mode, on desktop and at 375 px.
 
 ## Template
@@ -55,7 +55,7 @@ const columnsClass = getColumnsClass(columns, 'sm:grid-cols-2');
 ## Conventions
 
 - `WidgetWrapper` gives spacing, container width, `id`, `isDark` and the `bg` slot; `Headline` renders `tagline`/`title`/`subtitle` and forwards `classes.headline`.
-- Colours through the tokens (`text-heading`, `text-muted`, `text-primary`, `bg-page`, `border-gray-200 dark:border-slate-700`), never hardcoded hex values, so `CustomStyles.astro` keeps working.
+- Colours through the tokens (`text-heading`, `text-muted`, `text-primary`, `bg-page`, `border-gray-200 dark:border-slate-700`), never hardcoded hex values, so `hacket-theme.css` keeps working.
 - Images through `~/components/common/Image.astro` with `widths`/`sizes`, and `alt` text. Icons from the Tabler set; verify the name exists in `@iconify-json/tabler/icons.json`.
 - Items with a link render an `<a>` (`const Card = href ? 'a' : 'div'`) rather than a nested button.
 - Animations use the `intersect-*` classes and are wrapped in `motion-safe:`.

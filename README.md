@@ -99,7 +99,6 @@ Inside **AstroWind** template, you'll see the following folders and files:
 │   │   ├── widgets/
 │   │   │   ├── Header.astro
 │   │   │   └── ...
-│   │   ├── CustomStyles.astro
 │   │   ├── Favicons.astro
 │   │   └── Logo.astro
 │   ├── content.config.ts
@@ -243,7 +242,7 @@ ui:
 
 With Tailwind CSS v4, all configuration is CSS-first. To customize Font families, Colors or more Elements refer to the following files:
 
-- `src/components/CustomStyles.astro` — CSS variables for colors and fonts
+- `src/assets/styles/hacket-theme.css` — CSS variables for colors and fonts
 - `src/assets/styles/tailwind.css` — Tailwind theme tokens (`@theme`), custom utilities (`@utility`), and plugins
 - `src/assets/styles/shadcn.css` — shadcn/ui-compatible variables (`--background`, `--border`, `--ring`…) derived from the theme, so shadcn-style components pick up your colors
 
@@ -290,13 +289,13 @@ Yes, in maintenance mode: v1 receives dependency updates and bug fixes, while ne
 Ask your AI coding assistant. AstroWind is _AI-ready_: the repository ships an [`AGENTS.md`](./AGENTS.md) with the project conventions and step-by-step skills in [`.agents/skills/`](./.agents/skills/) for the most common tasks, so Claude Code, Codex/ChatGPT, Cursor, Copilot and similar tools can do them reliably (and you can read the skills yourself).
 
 **Which widgets are there and how do I use them?**
-Every section is a component in `src/components/widgets/` with typed props. The catalogue with props and where each one is demoed is in [`.agents/skills/use-widgets.md`](./.agents/skills/use-widgets.md); the six pages in `src/pages/landing/` show them combined into complete landing pages.
+Every section is a component in `src/components/widgets/` with typed props. The catalogue with props and where each one is demoed is in [`.agents/skills/use-widgets.md`](./.agents/skills/use-widgets.md).
 
 **Where do blog posts go?**
 `src/data/post/` as `.md` or `.mdx` files. They are read at build time.
 
 **Where do I change colors and fonts?**
-Colors in `src/components/CustomStyles.astro` (CSS variables for light and dark), Tailwind tokens and utilities in `src/assets/styles/tailwind.css`, fonts in the `fonts` entry of `astro.config.ts`.
+Colors in `src/assets/styles/hacket-theme.css` (CSS variables for light and dark), Tailwind tokens and utilities in `src/assets/styles/tailwind.css`, fonts in the `fonts` entry of `astro.config.ts`.
 
 **Which Node.js version do I need?**
 Node.js 22.22.3 or newer (`.nvmrc`).

@@ -1,5 +1,7 @@
 # Use the Widgets
 
+> The template's demo pages (`src/pages/homes/`, `src/pages/landing/` and the `contact`, `pricing`, `services` and `about` pages) were removed from this repository. The widgets they demonstrated are still in `src/components/widgets/`; references to those pages below describe the upstream template.
+
 Every section of a page is a widget from `src/components/widgets/`. Widgets take props (typed in `src/types.d.ts`), share the same base (`WidgetWrapper` + `Headline`) and therefore accept the same base props:
 
 | Prop                           | Purpose                                                                                                                       |

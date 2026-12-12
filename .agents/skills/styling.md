@@ -6,7 +6,7 @@ All Tailwind config is in `src/assets/styles/tailwind.css`:
 
 ### Theme Tokens
 
-Defined in `@theme` block, mapped to CSS variables from `CustomStyles.astro`:
+Defined in `@theme` block, mapped to CSS variables from `hacket-theme.css`:
 
 | Token               | CSS Variable                              | Usage                            |
 | ------------------- | ----------------------------------------- | -------------------------------- |
@@ -38,7 +38,7 @@ Class-based: add/remove `.dark` on `<html>`. Registered as:
 @variant dark (&:where(.dark, .dark *));
 ```
 
-Use `dark:` prefix on any utility: `dark:text-slate-300`, `dark:bg-slate-800`. Prefer the tokens above over hard-coded colours so `CustomStyles.astro` stays the single place to re-theme.
+Use `dark:` prefix on any utility: `dark:text-slate-300`, `dark:bg-slate-800`. Prefer the tokens above over hard-coded colours so `hacket-theme.css` stays the single place to re-theme.
 
 ### Scroll Animations
 
@@ -66,7 +66,7 @@ Differences from a stock shadcn theme (kept on purpose): `bg-primary`, `bg-secon
 
 ## Changing Colors
 
-Edit `src/components/CustomStyles.astro`:
+Edit `src/assets/styles/hacket-theme.css`:
 
 ```css
 :root {
@@ -90,10 +90,10 @@ Fonts use Astro's native Fonts API (no `@fontsource` packages):
 
 1. In `astro.config.ts`, edit the `fonts` array (provider, `name`, `cssVariable`, weights, subsets). Example: `fontProviders.google()` with `name: 'Poppins'` and `cssVariable: '--font-poppins'`.
 2. In `src/layouts/Layout.astro`, update `<Font cssVariable="--font-poppins" preload />`.
-3. In `src/components/CustomStyles.astro`, point `--aw-font-sans`, `--aw-font-serif` and `--aw-font-heading` at the new variable.
+3. In `src/assets/styles/hacket-theme.css`, point `--aw-font-sans`, `--aw-font-serif` and `--aw-font-heading` at the new variable.
 
 ## Adding a New Theme Color
 
-1. Add the CSS variable in `CustomStyles.astro` for both `:root` and `.dark`
+1. Add the CSS variable in `hacket-theme.css` for both `:root` and `.dark`
 2. Register in `tailwind.css` under `@theme`: `--color-yourcolor: var(--aw-color-yourcolor);`
 3. Use as `bg-yourcolor`, `text-yourcolor`, etc.

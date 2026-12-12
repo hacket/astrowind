@@ -9,5 +9,8 @@
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page",
+    // Astro builds with `trailingSlash: false`. The default would 307-redirect
+    // every route (`/blog` -> `/blog/`) before serving it.
+    "html_handling": "drop-trailing-slash",
   },
 }

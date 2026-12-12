@@ -10,7 +10,7 @@
 
   --aw-color-primary: rgb(154 98 6); /* #9A6206 金 */
   --aw-color-secondary: rgb(15 118 110); /* #0F766E 青绿 */
-  --aw-color-accent: rgb(190 18 60); /* #BE123C 玫红，警示色：删除这类危险操作 */
+  --aw-color-accent: rgb(190 18 60); /* #BE123C 玫红 */
   --aw-color-link: rgb(154 98 6);
 
   --aw-color-text-heading: rgb(15 23 42);
@@ -45,7 +45,7 @@
   /* 暗色：深空蓝底，金色和青绿强调（WCAG AA） */
   --aw-color-primary: rgb(246 196 83); /* #F6C453 金 */
   --aw-color-secondary: rgb(45 212 191); /* #2DD4BF 青绿 */
-  --aw-color-accent: rgb(251 113 133); /* #FB7185 玫红，警示色 */
+  --aw-color-accent: rgb(251 113 133); /* #FB7185 玫红 */
   --aw-color-link: rgb(246 196 83);
 
   --aw-color-text-heading: rgb(241 244 251);

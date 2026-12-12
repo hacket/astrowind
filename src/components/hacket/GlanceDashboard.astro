@@ -34,9 +34,9 @@ const tabs = groups.map((group) => {
       <p class="hk-subtitle">金木水火土五系常用站点。输入即筛选，回车直达第一个匹配。</p>
     </section>
 
-    <!-- 状态区：时辰钟、番茄钟、待办 -->
-    <section class="hk-status" aria-label="状态">
-      <div class="hk-card hk-clock-card col-span-12 lg:col-span-5">
+    <!-- 状态区：时辰钟 -->
+    <section aria-label="状态">
+      <div class="hk-card hk-clock-card lg:w-5/12">
         <div class="hk-label">
           <span>STATUS · 本地时间</span>
           <span class="hk-live"><span class="hk-dot hk-dot--pulse" aria-hidden="true"></span>LIVE</span>
@@ -46,37 +46,6 @@ const tabs = groups.map((group) => {
           <span id="hk-shichen" class="hk-badge">--</span>
         </div>
         <div id="hk-date" class="font-mono text-xs text-muted">----</div>
-      </div>
-
-      <div class="hk-card col-span-12 md:col-span-6 lg:col-span-3">
-        <div class="hk-label">
-          <span>FOCUS · 25 分钟</span>
-          <span id="hk-pomo-state" class="text-secondary">待机</span>
-        </div>
-        <div id="hk-pomo-time" class="hk-timer">25:00</div>
-        <div class="flex items-center gap-2">
-          <button type="button" id="hk-pomo-toggle" class="hk-btn hk-btn--primary flex-1">开始专注</button>
-          <button type="button" id="hk-pomo-reset" class="hk-btn hk-btn--ghost">重置</button>
-        </div>
-      </div>
-
-      <div class="hk-card col-span-12 md:col-span-6 lg:col-span-4">
-        <div class="hk-label">
-          <span>TODAY · 待办</span>
-          <span id="hk-todo-count">0 / 0</span>
-        </div>
-        <ul id="hk-todo-list" class="hk-todo-list"></ul>
-        <form id="hk-todo-form" class="flex items-center gap-2">
-          <input
-            id="hk-todo-input"
-            type="text"
-            class="hk-input"
-            placeholder="添加今日待办，回车录入"
-            aria-label="添加今日待办"
-            enterkeyhint="done"
-          />
-          <button type="submit" class="hk-btn hk-btn--ghost hk-btn--sm" aria-label="添加待办">+</button>
-        </form>
       </div>
     </section>
 

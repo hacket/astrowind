@@ -74,11 +74,11 @@ Configuration is CSS-first in `src/assets/styles/tailwind.css`:
 
 CSS variables for colors/fonts are defined in `src/assets/styles/hacket-theme.css` with light/dark theme variants. `tailwind.css` imports it right after `shadcn.css`; keep that order, because it overrides `--primary-foreground` at the same specificity.
 
-The palette follows the treasure basin icon: gold `--aw-color-primary` and teal `--aw-color-secondary`, a warm off-white page in light mode and `#070a12` in dark mode. `--aw-color-accent` stays rose because it marks destructive actions, and the five `--root-*` variables colour the navigation groups. Change the palette in that file only; the components and the blog read the tokens.
+The palette follows the treasure basin icon: gold `--aw-color-primary` and teal `--aw-color-secondary`, a warm off-white page in light mode and `#070a12` in dark mode. `--aw-color-accent` is rose, and the five `--root-*` variables colour the navigation groups. Change the palette in that file only; the components and the blog read the tokens.
 
 The default colour mode is `ui.theme` in `src/config.yaml` (currently `dark`). Visitors can still switch with the theme toggle.
 
-**Hacket homepage:** the component classes (`.hk-*`) live in `hacket-dashboard.css` (page shell, cards, buttons), `hacket-widgets.css` (clock, pomodoro, todos, search) and `hacket-nav.css` (group tabs, link tiles). `tailwind.css` imports them into `@layer components`, so single-class utilities such as `hidden` and `flex-1` keep overriding them.
+**Hacket homepage:** the component classes (`.hk-*`) live in `hacket-dashboard.css` (page shell, cards, buttons), `hacket-widgets.css` (clock, search) and `hacket-nav.css` (group tabs, link tiles). `tailwind.css` imports them into `@layer components`, so single-class utilities such as `hidden` and `flex-1` keep overriding them.
 
 The Vite plugin `@tailwindcss/vite` is configured in `astro.config.ts` (not as an Astro integration).
 

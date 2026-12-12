@@ -33,11 +33,9 @@
   --hacket-aura-1: rgb(246 196 83 / 26%);
   --hacket-aura-2: rgb(45 212 191 / 14%);
 
-  /* 五行：金木水火土。hacket-nav.json 的 colorVar 按名字引用 */
+  /* 分组强调色。hacket-nav.json 的 colorVar 按名字引用 */
   --root-metal: #8f5d06;
-  --root-wood: #157038;
   --root-water: #0369a1;
-  --root-fire: #be123c;
   --root-earth: #9a3412;
 }
 
@@ -68,9 +66,7 @@
   --hacket-aura-2: rgb(45 212 191 / 10%);
 
   --root-metal: #f6c453;
-  --root-wood: #4ade80;
   --root-water: #38bdf8;
-  --root-fire: #fb7185;
   --root-earth: #d4a373;
 
   color-scheme: dark;

@@ -33,7 +33,7 @@
   }
 }
 
-/* --t 是这一组的强调色，由模板的 style 指到五行颜色上 */
+/* --t 是这一组的强调色，由模板的 style 指到分组颜色变量上 */
 .hk-tab {
   --t: var(--aw-color-primary);
   display: inline-flex;
@@ -86,7 +86,7 @@
   gap: 1rem;
 }
 
-/* --g 是这一项所属五行的颜色，由模板的 style 传入 */
+/* --g 是这一项所属分组的颜色，由模板的 style 传入 */
 .hk-tile {
   position: relative;
   display: flex;
@@ -112,7 +112,7 @@
     0 16px 32px -16px color-mix(in srgb, var(--g) 70%, transparent);
 }
 
-/* 字母方块：按五行颜色发光 */
+/* 字母方块：按分组颜色发光 */
 .hk-tile-glyph {
   display: grid;
   flex-shrink: 0;

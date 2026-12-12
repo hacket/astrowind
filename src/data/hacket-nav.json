@@ -6,16 +6,6 @@
       "colorVar": "--root-metal"
     },
     {
-      "key": "wood",
-      "label": "木 · 前端与设计",
-      "colorVar": "--root-wood"
-    },
-    {
-      "key": "fire",
-      "label": "火 · AI 与效率",
-      "colorVar": "--root-fire"
-    },
-    {
       "key": "earth",
       "label": "土 · 云与运维",
       "colorVar": "--root-earth"
@@ -37,87 +27,6 @@
       "pinned": true
     },
     {
-      "id": "go",
-      "name": "Go Docs",
-      "desc": "Go 标准库与并发文档",
-      "url": "https://pkg.go.dev",
-      "group": "metal",
-      "glyph": "Go",
-      "pinned": false
-    },
-    {
-      "id": "rs",
-      "name": "Rust Crates",
-      "desc": "Rust 生态包检索",
-      "url": "https://crates.io",
-      "group": "metal",
-      "glyph": "Rs",
-      "pinned": false
-    },
-    {
-      "id": "re",
-      "name": "Regex101",
-      "desc": "正则表达式在线调试",
-      "url": "https://regex101.com",
-      "group": "metal",
-      "glyph": "Re",
-      "pinned": false
-    },
-    {
-      "id": "as",
-      "name": "Astro Docs",
-      "desc": "Astro 7 官方文档",
-      "url": "https://docs.astro.build",
-      "group": "wood",
-      "glyph": "As",
-      "pinned": true
-    },
-    {
-      "id": "tw",
-      "name": "Tailwind CSS",
-      "desc": "Tailwind v4 原子类速查",
-      "url": "https://tailwindcss.com/docs",
-      "group": "wood",
-      "glyph": "TW",
-      "pinned": true
-    },
-    {
-      "id": "ic",
-      "name": "Lucide Icons",
-      "desc": "开源极简 SVG 图标库",
-      "url": "https://lucide.dev/icons",
-      "group": "wood",
-      "glyph": "Ic",
-      "pinned": false
-    },
-    {
-      "id": "ai",
-      "name": "Gemini",
-      "desc": "AI 问答、架构与代码辅助",
-      "url": "https://gemini.google.com",
-      "group": "fire",
-      "glyph": "AI",
-      "pinned": true
-    },
-    {
-      "id": "hf",
-      "name": "Hugging Face",
-      "desc": "开源模型与数据集广场",
-      "url": "https://huggingface.co",
-      "group": "fire",
-      "glyph": "HF",
-      "pinned": false
-    },
-    {
-      "id": "no",
-      "name": "Notion",
-      "desc": "个人知识库与待办",
-      "url": "https://www.notion.so",
-      "group": "fire",
-      "glyph": "No",
-      "pinned": false
-    },
-    {
       "id": "cf",
       "name": "Cloudflare",
       "desc": "Workers / Pages / DNS",
@@ -127,24 +36,6 @@
       "pinned": true
     },
     {
-      "id": "vc",
-      "name": "Vercel",
-      "desc": "预览部署与运行日志",
-      "url": "https://vercel.com",
-      "group": "earth",
-      "glyph": "Vc",
-      "pinned": false
-    },
-    {
-      "id": "dk",
-      "name": "Docker Hub",
-      "desc": "容器镜像仓库",
-      "url": "https://hub.docker.com",
-      "group": "earth",
-      "glyph": "Dk",
-      "pinned": false
-    },
-    {
       "id": "hn",
       "name": "Hacker News",
       "desc": "全球极客技术热榜",
@@ -152,24 +43,6 @@
       "group": "water",
       "glyph": "HN",
       "pinned": true
-    },
-    {
-      "id": "md",
-      "name": "MDN Web Docs",
-      "desc": "Web API 与 CSS 手册",
-      "url": "https://developer.mozilla.org",
-      "group": "water",
-      "glyph": "MD",
-      "pinned": false
-    },
-    {
-      "id": "bi",
-      "name": "Bilibili",
-      "desc": "技术教程与日常放松",
-      "url": "https://www.bilibili.com",
-      "group": "water",
-      "glyph": "Bi",
-      "pinned": false
     }
   ]
 }

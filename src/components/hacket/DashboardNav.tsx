@@ -31,7 +31,12 @@ export function DashboardNav({
   return (
     <section className="flex flex-col gap-4 lg:grid lg:grid-cols-[13.5rem_minmax(0,1fr)] lg:gap-8" aria-label="导航">
       <div className="lg:sticky lg:top-24 lg:self-start">
-        <div id="hk-group-tabs" className="hk-tabs max-lg:-mx-4 max-lg:px-4 sm:max-lg:-mx-6 sm:max-lg:px-6" role="group" aria-label="按分组筛选">
+        <div
+          id="hk-group-tabs"
+          className="hk-tabs max-lg:-mx-4 max-lg:px-4 sm:max-lg:-mx-6 sm:max-lg:px-6"
+          role="group"
+          aria-label="按分组筛选"
+        >
           <Glass
             interactive
             variant="regular"

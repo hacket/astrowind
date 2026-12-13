@@ -19,7 +19,11 @@ const { prevUrl, nextUrl, prevText = 'Newer posts', nextText = 'Older posts' } =
   (prevUrl || nextUrl) && (
     <div class="container flex">
       <div class="flex flex-row mx-auto container justify-between">
-        <Button variant="tertiary" class={`aw-glass-btn md:px-4 px-4 mr-2 ${!prevUrl ? 'invisible' : ''}`} href={prevUrl}>
+        <Button
+          variant="tertiary"
+          class={`aw-glass-btn md:px-4 px-4 mr-2 ${!prevUrl ? 'invisible' : ''}`}
+          href={prevUrl}
+        >
           <Icon name="tabler:chevron-left" class="w-6 h-6" />
           <p class="ml-2">{prevText}</p>
         </Button>

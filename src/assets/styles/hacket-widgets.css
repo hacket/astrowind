@@ -97,6 +97,7 @@
 
 .hk-search-form .lg-input {
   width: 100%;
+  max-width: none;
 }
 
 .hk-engine-wrap {

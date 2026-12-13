@@ -105,8 +105,7 @@ export function useDashboardState(groups: NavGroup[], items: NavItem[]) {
   const visibleItems = useMemo(() => {
     const q = query.trim().toLowerCase();
     return items.filter((item) => {
-      const matchGroup =
-        activeGroup === 'all' || (activeGroup === 'pinned' ? item.pinned : item.group === activeGroup);
+      const matchGroup = activeGroup === 'all' || (activeGroup === 'pinned' ? item.pinned : item.group === activeGroup);
       if (!matchGroup) return false;
       if (!q || engine !== 'local') return true;
       const haystack = `${item.name} ${item.desc} ${item.url} ${item.glyph}`.toLowerCase();

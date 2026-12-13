@@ -5,13 +5,7 @@ import { DashboardNav } from './DashboardNav';
 import type { GlanceDashboardProps } from './types';
 import { useDashboardState } from './useDashboardState';
 
-export default function GlanceDashboardApp({
-  siteName,
-  brandIconSrc,
-  blogHref,
-  groups,
-  items,
-}: GlanceDashboardProps) {
+export default function GlanceDashboardApp({ siteName, brandIconSrc, blogHref, groups, items }: GlanceDashboardProps) {
   const {
     theme,
     wallpaper,

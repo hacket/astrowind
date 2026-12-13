@@ -63,6 +63,7 @@ export function DashboardControls({
           <SearchField
             ref={searchInputRef}
             id="hk-search-input"
+            style={{ maxWidth: 'none' }}
             size="lg"
             value={query}
             onValueChange={onQueryChange}

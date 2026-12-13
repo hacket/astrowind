@@ -143,10 +143,7 @@ await fs.mkdir(OUT_DIR, { recursive: true });
 for (const [name, config] of Object.entries(PRESETS)) {
   const svg = buildWallpaperSvg(config);
   const outPath = path.join(OUT_DIR, `${name}.webp`);
-  await sharp(Buffer.from(svg), { density: 96 })
-    .resize(WIDTH, HEIGHT)
-    .webp({ quality: 86, effort: 5 })
-    .toFile(outPath);
+  await sharp(Buffer.from(svg), { density: 96 }).resize(WIDTH, HEIGHT).webp({ quality: 86, effort: 5 }).toFile(outPath);
   const stat = await fs.stat(outPath);
   console.log(`Generated ${name}.webp (${(stat.size / 1024).toFixed(1)} KB)`);
 }

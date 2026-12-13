@@ -31,7 +31,7 @@ export function DashboardNav({
   return (
     <section className="flex flex-col gap-4 lg:grid lg:grid-cols-[13.5rem_minmax(0,1fr)] lg:gap-8" aria-label="导航">
       <div className="lg:sticky lg:top-24 lg:self-start">
-        <div id="hk-group-tabs" className="hk-tabs max-lg:-mx-6 max-lg:px-6" role="group" aria-label="按分组筛选">
+        <div id="hk-group-tabs" className="hk-tabs max-lg:-mx-4 max-lg:px-4 sm:max-lg:-mx-6 sm:max-lg:px-6" role="group" aria-label="按分组筛选">
           <Glass
             interactive
             variant="regular"
@@ -89,12 +89,12 @@ export function DashboardNav({
       <div className="min-w-0 space-y-4">
         <div className="flex items-center justify-between gap-3">
           <h2 className="text-sm font-semibold text-heading">导航入口</h2>
-          <span className="font-mono text-xs text-muted">
-            显示{' '}
+          <span className="inline-flex items-center gap-1 font-mono text-xs text-muted">
+            <span>显示</span>
             <strong id="hk-visible-count" className="font-semibold text-heading">
               {visibleItems.length}
-            </strong>{' '}
-            项
+            </strong>
+            <span>项</span>
           </span>
         </div>
 

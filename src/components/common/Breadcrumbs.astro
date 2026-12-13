@@ -39,7 +39,7 @@ const schema = {
     className,
   ]}
 >
-  <ol class="flex flex-wrap items-center gap-1 list-none">
+  <ol class:list={['flex flex-wrap items-center gap-1 list-none', bar ? 'aw-glass-pill inline-flex px-3.5 py-1.5' : '']}>
     {
       items.map(({ text, href, icon }, index) => (
         <li class="flex min-w-0 items-center gap-1">

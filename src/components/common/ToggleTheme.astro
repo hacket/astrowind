@@ -53,7 +53,13 @@ const {
     connectedCallback() {
       this.querySelector('[data-aw-toggle-color-scheme]')?.addEventListener('click', () => {
         const isDark = document.documentElement.classList.toggle('dark');
-        localStorage.theme = isDark ? 'dark' : 'light';
+        const nextTheme = isDark ? 'dark' : 'light';
+        document.documentElement.dataset.theme = nextTheme;
+        try {
+          localStorage.theme = nextTheme;
+        } catch {
+          // Ignore storage error.
+        }
         // Let the reveal-on-scroll controller drop its stagger delay so the
         // theme change doesn't flicker mid-animation (see REF #643).
         document.dispatchEvent(new CustomEvent('aw:theme-change'));

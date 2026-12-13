@@ -11,6 +11,7 @@
 
 /* Hacket dashboard components. `layer(components)` keeps single-class utilities
    such as `hidden` and `flex-1` above these rules. */
+@import './hacket-glass.css' layer(components);
 @import './hacket-dashboard.css' layer(components);
 @import './hacket-widgets.css' layer(components);
 @import './hacket-nav.css' layer(components);

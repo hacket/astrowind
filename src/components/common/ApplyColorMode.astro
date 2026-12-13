@@ -1,35 +1,73 @@
 ---
 import { UI } from 'astrowind:config';
+import { DEFAULT_WALLPAPER, VALID_WALLPAPER_IDS, WALLPAPER_STORAGE_KEY } from '~/utils/wallpapers';
 ---
 
-<script is:inline define:vars={{ defaultTheme: UI.theme || 'system' }}>
-  // Single source of truth for *applying* the color theme.
-  //
-  // This runs inline in the <head> so the `.dark` class is set before first
-  // paint (anti-FOUC — it must not be deferred/bundled). It also registers an
-  // `astro:after-swap` listener so the theme is re-applied on client-side
-  // navigations with <ClientRouter />. Toggling the theme is owned by the
-  // <aw-theme-toggle> custom element (see ToggleTheme.astro).
-  function applyTheme(theme) {
-    document.documentElement.classList[theme === 'dark' ? 'add' : 'remove']('dark');
-  }
-
+<script
+  is:inline
+  define:vars={{
+    defaultTheme: UI.theme || 'system',
+    defaultWallpaper: DEFAULT_WALLPAPER,
+    validWallpapers: VALID_WALLPAPER_IDS,
+    wallpaperKey: WALLPAPER_STORAGE_KEY,
+  }}
+>
+  // Single source of truth for applying color theme (`html.dark` + `data-theme` for glisse)
+  // and wallpaper preference (`data-wallpaper`) before first paint and across ClientRouter swaps.
   function resolveTheme() {
-    if ((defaultTheme && defaultTheme.endsWith(':only')) || (!localStorage.theme && defaultTheme !== 'system')) {
+    let stored = '';
+    try {
+      stored = localStorage.theme || '';
+    } catch {
+      // Ignore storage errors in private mode.
+    }
+    if ((defaultTheme && defaultTheme.endsWith(':only')) || (!stored && defaultTheme !== 'system')) {
       return defaultTheme.replace(':only', '');
     }
-    if (
-      localStorage.theme === 'dark' ||
-      (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)
-    ) {
+    if (stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
       return 'dark';
     }
     return 'light';
   }
 
-  applyTheme(resolveTheme());
+  function resolveWallpaper() {
+    try {
+      const saved = localStorage.getItem(wallpaperKey);
+      if (saved && validWallpapers.includes(saved)) return saved;
+    } catch {
+      // Ignore storage errors in private mode.
+    }
+    return defaultWallpaper;
+  }
 
-  // `document` persists across view transitions, so this listener (registered
-  // once on first load) keeps re-applying the theme on every navigation.
-  document.addEventListener('astro:after-swap', () => applyTheme(resolveTheme()));
+  function syncBackdropImg() {
+    const img = document.getElementById('aw-wallpaper-backdrop');
+    if (!img) return;
+    const theme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+    const wp = document.documentElement.dataset.wallpaper || defaultWallpaper;
+    const nextSrc = '/wallpapers/' + wp + '-' + theme + '.webp';
+    if (img.getAttribute('src') !== nextSrc) {
+      img.setAttribute('src', nextSrc);
+    }
+  }
+
+  function applyAppearance() {
+    const theme = resolveTheme();
+    const wp = resolveWallpaper();
+    const root = document.documentElement;
+    root.classList[theme === 'dark' ? 'add' : 'remove']('dark');
+    root.dataset.theme = theme;
+    root.dataset.wallpaper = wp;
+    syncBackdropImg();
+  }
+
+  window.__awSyncBackdrop = syncBackdropImg;
+  applyAppearance();
+
+  if (!window.__awAppearanceBound) {
+    window.__awAppearanceBound = true;
+    document.addEventListener('astro:after-swap', applyAppearance);
+    document.addEventListener('aw:theme-change', syncBackdropImg);
+    document.addEventListener('aw:wallpaper-change', syncBackdropImg);
+  }
 </script>

@@ -5,7 +5,7 @@
 /* shadcn/ui-compatible tokens derived from the --aw-* variables. */
 @import './shadcn.css';
 
-/* Hacket theme tokens (--aw-*, --hacket-*, --root-*). Keep this import after
+/* Hacket theme tokens (--aw-*, --hacket-*, --group-*). Keep this import after
    shadcn.css: it overrides --primary-foreground at the same specificity. */
 @import './hacket-theme.css';
 

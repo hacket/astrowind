@@ -115,7 +115,7 @@ const tabs = groups
                 type="button"
                 data-group={tab.key}
                 class="hk-tab"
-                style={`--t: var(${tab.colorVar});`}
+                style={`--t: var(--group-${tab.key});`}
                 aria-pressed="false"
               >
                 <span class="hk-dot" aria-hidden="true" />
@@ -150,7 +150,7 @@ const tabs = groups
                   data-pinned={item.pinned ? '1' : '0'}
                   data-search={`${item.name} ${item.desc} ${item.url} ${item.glyph}`.toLowerCase()}
                   class="hk-tile"
-                  style={`--g: var(${group.colorVar});`}
+                  style={`--g: var(--group-${group.key});`}
                 >
                   <span class="hk-tile-glyph" aria-hidden="true">
                     {item.glyph}

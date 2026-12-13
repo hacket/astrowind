@@ -2,33 +2,27 @@
   "groups": [
     {
       "key": "own",
-      "label": "洞天 · 自研",
-      "colorVar": "--root-jade"
+      "label": "洞天 · 自研"
     },
     {
       "key": "divine",
-      "label": "神界 · 基建",
-      "colorVar": "--root-fire"
+      "label": "神界 · 基建"
     },
     {
       "key": "realm",
-      "label": "秘境 · 逛游",
-      "colorVar": "--root-water"
+      "label": "秘境 · 逛游"
     },
     {
       "key": "immortal",
-      "label": "仙界 · 神器",
-      "colorVar": "--root-metal"
+      "label": "仙界 · 神器"
     },
     {
       "key": "mortal",
-      "label": "凡界 · 日常",
-      "colorVar": "--root-earth"
+      "label": "凡界 · 日常"
     },
     {
       "key": "spirit",
-      "label": "灵界 · 研学",
-      "colorVar": "--root-wood"
+      "label": "灵界 · 研学"
     }
   ],
   "items": [

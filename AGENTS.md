@@ -78,7 +78,7 @@ The palette follows the treasure basin icon: gold `--aw-color-primary` and teal 
 
 The default colour mode is `ui.theme` in `src/config.yaml` (currently `dark`). Visitors can still switch with the theme toggle.
 
-**Hacket homepage:** the component classes (`.hk-*`) live in `hacket-dashboard.css` (page shell, cards, buttons), `hacket-widgets.css` (clock, search) and `hacket-nav.css` (group tabs, link tiles). `tailwind.css` imports them into `@layer components`, so single-class utilities such as `hidden` and `flex-1` keep overriding them.
+**Hacket homepage:** the component classes (`.hk-*`) live in `hacket-dashboard.css` (page shell, cards, buttons), `hacket-widgets.css` (clock, search) and `hacket-nav.css` (group tabs, link tiles). `tailwind.css` imports them into `@layer components`, so single-class utilities such as `hidden` and `flex-1` keep overriding them. A navigation group with no items gets no tab; it appears once an item in `hacket-nav.json` uses it.
 
 The Vite plugin `@tailwindcss/vite` is configured in `astro.config.ts` (not as an Astro integration).
 

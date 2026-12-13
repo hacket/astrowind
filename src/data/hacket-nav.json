@@ -1,28 +1,70 @@
 {
   "groups": [
     {
-      "key": "metal",
-      "label": "金 · 后端与开发",
+      "key": "own",
+      "label": "洞天 · 自研",
+      "colorVar": "--root-jade"
+    },
+    {
+      "key": "divine",
+      "label": "神界 · 基建",
+      "colorVar": "--root-fire"
+    },
+    {
+      "key": "realm",
+      "label": "秘境 · 逛游",
+      "colorVar": "--root-water"
+    },
+    {
+      "key": "immortal",
+      "label": "仙界 · 神器",
       "colorVar": "--root-metal"
     },
     {
-      "key": "earth",
-      "label": "土 · 云与运维",
+      "key": "mortal",
+      "label": "凡界 · 日常",
       "colorVar": "--root-earth"
     },
     {
-      "key": "water",
-      "label": "水 · 文档与资讯",
-      "colorVar": "--root-water"
+      "key": "spirit",
+      "label": "灵界 · 研学",
+      "colorVar": "--root-wood"
     }
   ],
   "items": [
+    {
+      "id": "own-nav",
+      "name": "Hacket 聚宝盆",
+      "desc": "导航与博客，就是本站",
+      "url": "https://astrowind.shengfanzeng.workers.dev/",
+      "group": "own",
+      "glyph": "HK",
+      "pinned": false
+    },
+    {
+      "id": "own-prompt",
+      "name": "提示词优化器",
+      "desc": "提示词一键优化与迭代",
+      "url": "https://prompt-optimizer.shengfanzeng.workers.dev/",
+      "group": "own",
+      "glyph": "PO",
+      "pinned": false
+    },
+    {
+      "id": "own-capture",
+      "name": "Obsidian AI 工作台",
+      "desc": "闪念速记与链接采集",
+      "url": "https://ob-capture.shengfanzeng.workers.dev/",
+      "group": "own",
+      "glyph": "OB",
+      "pinned": false
+    },
     {
       "id": "gh",
       "name": "GitHub",
       "desc": "代码托管与开源仓库",
       "url": "https://github.com",
-      "group": "metal",
+      "group": "divine",
       "glyph": "GH",
       "pinned": true
     },
@@ -31,7 +73,7 @@
       "name": "Cloudflare",
       "desc": "Workers / Pages / DNS",
       "url": "https://dash.cloudflare.com",
-      "group": "earth",
+      "group": "divine",
       "glyph": "CF",
       "pinned": true
     },
@@ -40,7 +82,7 @@
       "name": "Hacker News",
       "desc": "全球极客技术热榜",
       "url": "https://news.ycombinator.com",
-      "group": "water",
+      "group": "realm",
       "glyph": "HN",
       "pinned": true
     }

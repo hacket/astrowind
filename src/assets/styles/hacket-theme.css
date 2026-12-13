@@ -33,10 +33,13 @@
   --hacket-aura-1: rgb(246 196 83 / 26%);
   --hacket-aura-2: rgb(45 212 191 / 14%);
 
-  /* 分组强调色。hacket-nav.json 的 colorVar 按名字引用 */
-  --root-metal: #8f5d06;
+  /* 导航分组的色板，六界各一个。hacket-nav.json 的 colorVar 按名字引用 */
+  --root-jade: #0f766e;
+  --root-fire: #be123c;
   --root-water: #0369a1;
+  --root-metal: #8f5d06;
   --root-earth: #9a3412;
+  --root-wood: #157038;
 }
 
 .dark {
@@ -65,9 +68,12 @@
   --hacket-aura-1: rgb(246 196 83 / 26%);
   --hacket-aura-2: rgb(45 212 191 / 10%);
 
-  --root-metal: #f6c453;
+  --root-jade: #2dd4bf;
+  --root-fire: #fb7185;
   --root-water: #38bdf8;
+  --root-metal: #f6c453;
   --root-earth: #d4a373;
+  --root-wood: #4ade80;
 
   color-scheme: dark;
 }

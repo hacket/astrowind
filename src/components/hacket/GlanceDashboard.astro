@@ -4,12 +4,15 @@ import navData from '~/data/hacket-nav.json';
 
 const { groups, items } = navData;
 const pinnedCount = items.filter((item) => item.pinned).length;
-// 「金 · 后端与开发」拆成两段，窄屏只显示「金」
-const tabs = groups.map((group) => {
-  const [element, name] = group.label.split(' · ');
-  const count = items.filter((item) => item.group === group.key).length;
-  return { ...group, element, name, count };
-});
+// 「洞天 · 自研」拆成两段，窄屏只显示「洞天」
+const tabs = groups
+  .map((group) => {
+    const [element, name] = group.label.split(' · ');
+    const count = items.filter((item) => item.group === group.key).length;
+    return { ...group, element, name, count };
+  })
+  // 空分组不出 tab，加了站点才出现
+  .filter((tab) => tab.count > 0);
 ---
 
 <div class="hk-page flex min-h-screen flex-col">

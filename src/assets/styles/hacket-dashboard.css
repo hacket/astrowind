@@ -1,154 +1,111 @@
-/* Hacket 首页：页面外壳和基础控件。
-   组件内容见 hacket-widgets.css 和 hacket-nav.css。三个文件都由 tailwind.css 引入 `@layer components`。 */
+/* Hacket 站点外壳：页面、容器、顶栏、页脚和基础控件。
+   首页内容样式见 hacket-widgets.css 和 hacket-nav.css。三个文件都由 tailwind.css 引入 `@layer components`。 */
 
 /* ---------- 页面 ---------- */
 .hk-page {
   position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   isolation: isolate;
-  background:
-    radial-gradient(56rem 30rem at 88% -6rem, var(--hacket-aura-1), transparent 70%),
-    radial-gradient(44rem 26rem at -8rem 14rem, var(--hacket-aura-2), transparent 70%), var(--aw-color-bg-page);
-}
-
-/* 淡网格固定在视口上，往下渐隐 */
-.hk-page::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    linear-gradient(to right, var(--hacket-grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--hacket-grid) 1px, transparent 1px);
-  background-size: 3rem 3rem;
-  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 10%, transparent 75%);
 }
 
 .hk-container {
   width: 100%;
-  max-width: 80rem;
+  max-width: 72rem;
   margin-inline: auto;
   padding-inline: 1.5rem;
 }
 
+.hk-main {
+  padding-block: 2.5rem 4rem;
+}
+
+@media (width < 40rem) {
+  .hk-container {
+    padding-inline: 1rem;
+  }
+
+  .hk-main {
+    padding-block: 1.5rem 3rem;
+  }
+}
+
+/* ---------- 顶栏 ---------- */
 .hk-header {
   position: sticky;
   top: 0;
   z-index: 40;
   border-bottom: 1px solid var(--hacket-border);
-  background: color-mix(in srgb, var(--aw-color-bg-page) 72%, transparent);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  backdrop-filter: blur(16px) saturate(160%);
+  background: color-mix(in srgb, var(--aw-color-bg-page) 86%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 
-.hk-title {
-  font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
+.hk-brand {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0.5rem;
   color: var(--aw-color-text-heading);
+  text-decoration: none;
 }
 
-.hk-subtitle {
-  margin-top: 0.375rem;
-  font-size: 0.875rem;
-  color: var(--aw-color-text-muted);
-}
-
-/* ---------- 玻璃卡片 ---------- */
-.hk-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  padding: 1.25rem 1.5rem;
-  border: 1px solid var(--hacket-border);
-  border-radius: 1.25rem;
-  background: linear-gradient(180deg, var(--hacket-surface-strong), var(--hacket-surface));
-  box-shadow:
-    0 24px 48px -32px rgb(0 0 0 / 60%),
-    inset 0 1px 0 0 var(--hacket-shine);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-}
-
-/* 等宽小标签，例如 STATUS · 本地时间 */
-.hk-label {
+.hk-header-nav {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  font-family: var(--aw-font-mono);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--aw-color-text-muted);
+  gap: 0.25rem;
 }
 
-/* ---------- 控件 ---------- */
-.hk-btn {
+.hk-header-link,
+.hk-icon-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 2.25rem;
-  padding: 0 0.875rem;
-  border: 1px solid transparent;
-  border-radius: 0.625rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
+  height: 2rem;
+  border-radius: 0.5rem;
+  color: var(--aw-color-text-default);
   transition:
-    transform 150ms ease,
     background-color 150ms ease,
-    border-color 150ms ease,
     color 150ms ease;
 }
 
-.hk-btn--ghost {
-  border-color: var(--hacket-border);
-  background: var(--hacket-subtle);
-  color: var(--aw-color-text-default);
+.hk-header-link {
+  padding: 0 0.625rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
 }
 
-.hk-btn--ghost:hover {
-  border-color: var(--hacket-border-hover);
+.hk-icon-btn {
+  width: 2rem;
+  color: var(--aw-color-text-muted);
+  cursor: pointer;
+}
+
+.hk-header-link:hover,
+.hk-icon-btn:hover {
+  background: var(--hacket-subtle-strong);
   color: var(--aw-color-text-heading);
 }
 
-.hk-btn:hover {
-  transform: translateY(-1px);
+/* ---------- 页脚 ---------- */
+.hk-footer {
+  border-top: 1px solid var(--hacket-border);
 }
 
-.hk-btn:active {
-  transform: scale(0.98);
-}
-
-.hk-btn--sm {
-  height: 1.75rem;
-  padding: 0 0.625rem;
-  font-size: 0.75rem;
-  font-weight: 500;
-}
-
-/* 发光圆点。颜色取 --t，每个用到的地方自己声明 */
+/* ---------- 基础控件 ---------- */
+/* 分组和状态条里的小圆点。颜色取 --t，每个用到的地方自己声明 */
 .hk-dot {
-  width: 0.5rem;
-  height: 0.5rem;
+  width: 0.375rem;
+  height: 0.375rem;
+  flex-shrink: 0;
   border-radius: 999px;
   background: var(--t);
-  box-shadow: 0 0 8px var(--t);
-}
-
-/* 键盘焦点统一用主题色描边。输入框自己画 focus ring */
-.hk-page :is(a, button):focus-visible {
-  outline: 2px solid var(--aw-color-primary);
-  outline-offset: 2px;
 }
 
 .hk-kbd {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   height: 1.5rem;
   padding: 0 0.5rem;
@@ -161,21 +118,25 @@
   white-space: nowrap;
 }
 
+/* 键盘焦点统一用主题色描边。命令栏自己画 focus ring */
+.hk-page :is(a, button):focus-visible,
+.hk-footer a:focus-visible {
+  outline: 2px solid var(--aw-color-primary);
+  outline-offset: 2px;
+}
+
 /* ---------- 动效 ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .hk-btn,
+  .hk-header-link,
+  .hk-icon-btn,
+  .hk-seg-btn,
+  .hk-tab,
   .hk-tile,
   .hk-tile-arrow {
     transition: none;
   }
 
-  .hk-btn:hover,
-  .hk-btn:active,
-  .hk-tile:hover {
-    transform: none;
-  }
-
-  .hk-dot--pulse {
+  .hk-dot--pulse::after {
     animation: none;
   }
 }

@@ -1,5 +1,6 @@
 ---
-import BrandMark from '~/components/BrandMark.astro';
+import SiteHeader from '~/components/hacket/SiteHeader.astro';
+import SiteFooter from '~/components/hacket/SiteFooter.astro';
 import navData from '~/data/hacket-nav.json';
 
 const { groups, items } = navData;
@@ -15,45 +16,23 @@ const tabs = groups
   .filter((tab) => tab.count > 0);
 ---
 
-<div class="hk-page flex min-h-screen flex-col">
-  <header class="hk-header">
-    <div class="hk-container flex h-16 items-center justify-between gap-3">
-      <BrandMark />
-      <button
-        type="button"
-        id="hk-theme-toggle"
-        class="hk-btn hk-btn--ghost"
-        title="切换主题"
-        aria-label="切换主题，当前是深色"
-      >
-        深色
-      </button>
-    </div>
-  </header>
+<div class="hk-page">
+  <SiteHeader />
 
-  <main class="hk-container flex-1 space-y-8 py-8 md:py-10">
-    <section>
+  <main class="hk-container hk-main flex-1">
+    <!-- 标题和时钟状态条 -->
+    <section class="hk-statusbar" aria-label="状态">
       <h1 class="hk-title">聚宝盆 · 极客导航</h1>
-      <p class="hk-subtitle">常用站点。输入即筛选，回车直达第一个匹配。</p>
-    </section>
-
-    <!-- 状态区：时辰钟 -->
-    <section aria-label="状态">
-      <div class="hk-card hk-clock-card lg:w-5/12">
-        <div class="hk-label">
-          <span>STATUS · 本地时间</span>
-          <span class="hk-live"><span class="hk-dot hk-dot--pulse" aria-hidden="true"></span>LIVE</span>
-        </div>
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <span id="hk-clock" class="hk-clock">--:--</span>
-          <span id="hk-shichen" class="hk-badge">--</span>
-        </div>
-        <div id="hk-date" class="font-mono text-xs text-muted">----</div>
+      <div class="hk-clock">
+        <time id="hk-clock" class="hk-clock-time">--:--</time>
+        <span id="hk-shichen" class="hk-badge">--</span>
+        <span id="hk-date">----</span>
+        <span class="hk-live"><span class="hk-dot hk-dot--pulse" aria-hidden="true"></span>LIVE</span>
       </div>
     </section>
 
-    <!-- 搜索条：站内筛选，或切到 Google、GitHub、B站 -->
-    <section class="flex flex-col gap-3 sm:flex-row" aria-label="搜索">
+    <!-- 命令栏：站内筛选，或切到 Google、GitHub、B站。选中态由 glanceClient.ts 写 aria-pressed -->
+    <section class="hk-command" aria-label="搜索">
       <form id="hk-search-form" class="hk-search" role="search">
         <svg
           class="hk-search-icon"
@@ -77,62 +56,53 @@ const tabs = groups
           aria-label="筛选导航或搜索"
           enterkeyhint="go"
         />
-        <button type="button" id="hk-search-clear" class="hk-btn hk-btn--ghost hk-btn--sm hidden" aria-label="清空搜索"
-          >清空</button
-        >
-        <span class="hk-kbd hidden md:inline-flex" aria-hidden="true">Ctrl K</span>
+        <button type="button" id="hk-search-clear" class="hk-clear hidden" aria-label="清空搜索">清空</button>
       </form>
       <div id="hk-engine-bar" class="hk-seg" role="group" aria-label="回车搜索用的引擎">
-        <button type="button" data-eng="local" class="hk-seg-btn flex-1 sm:flex-none" aria-pressed="true">站内</button>
-        <button type="button" data-eng="google" class="hk-seg-btn flex-1 sm:flex-none" aria-pressed="false"
-          >Google</button
-        >
-        <button type="button" data-eng="github" class="hk-seg-btn flex-1 sm:flex-none" aria-pressed="false"
-          >GitHub</button
-        >
-        <button type="button" data-eng="bilibili" class="hk-seg-btn flex-1 sm:flex-none" aria-pressed="false"
-          >B站</button
-        >
+        <button type="button" data-eng="local" class="hk-seg-btn" aria-pressed="true">站内</button>
+        <button type="button" data-eng="google" class="hk-seg-btn" aria-pressed="false">Google</button>
+        <button type="button" data-eng="github" class="hk-seg-btn" aria-pressed="false">GitHub</button>
+        <button type="button" data-eng="bilibili" class="hk-seg-btn" aria-pressed="false">B站</button>
       </div>
+      <span class="hk-kbd hidden md:inline-flex" aria-hidden="true">Ctrl K</span>
     </section>
 
-    <!-- 导航区：lg 起分组在左侧，窄屏是贴着屏幕两边横滑的一行 -->
-    <section class="flex flex-col gap-4 lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-8" aria-label="导航">
-      <div class="lg:sticky lg:top-24 lg:self-start">
-        <div id="hk-group-tabs" class="hk-tabs max-lg:-mx-6 max-lg:px-6" role="group" aria-label="按分组筛选">
-          <button type="button" data-group="all" class="hk-tab" aria-pressed="true">
-            <span>全部</span>
-            <span class="hk-tab-count">{items.length}</span>
-          </button>
-          <button type="button" data-group="pinned" class="hk-tab" aria-pressed="false">
-            <span aria-hidden="true">★</span>
-            <span>常用</span>
-            <span class="hk-tab-count">{pinnedCount}</span>
-          </button>
-          {
-            tabs.map((tab) => (
-              <button
-                type="button"
-                data-group={tab.key}
-                class="hk-tab"
-                style={`--t: var(--group-${tab.key});`}
-                aria-pressed="false"
-              >
-                <span class="hk-dot" aria-hidden="true" />
-                <span>{tab.element}</span>
-                <span class="hk-tab-name">{tab.name}</span>
-                <span class="hk-tab-count">{tab.count}</span>
-              </button>
-            ))
-          }
-        </div>
+    <!-- 导航区：lg 起分组是左侧列表，窄屏是贴着屏幕两边横滑的一行 -->
+    <section class="hk-body" aria-label="导航">
+      <div id="hk-group-tabs" class="hk-tabs" role="group" aria-label="按分组筛选">
+        <button type="button" data-group="all" class="hk-tab" aria-pressed="true">
+          <span class="hk-dot" aria-hidden="true"></span>
+          <span>全部</span>
+          <span class="hk-tab-count">{items.length}</span>
+        </button>
+        <button type="button" data-group="pinned" class="hk-tab" aria-pressed="false">
+          <span class="hk-dot" aria-hidden="true"></span>
+          <span>常用</span>
+          <span class="hk-tab-count">{pinnedCount}</span>
+        </button>
+        {
+          tabs.map((tab) => (
+            <button
+              type="button"
+              data-group={tab.key}
+              class="hk-tab"
+              style={`--t: var(--group-${tab.key});`}
+              aria-pressed="false"
+            >
+              <span class="hk-dot" aria-hidden="true" />
+              <span>{tab.element}</span>
+              <span class="hk-tab-name">{tab.name}</span>
+              <span class="hk-tab-count">{tab.count}</span>
+            </button>
+          ))
+        }
       </div>
 
-      <div class="min-w-0 space-y-4">
-        <div class="flex items-center justify-between gap-3">
-          <h2 class="text-sm font-semibold text-heading">导航入口</h2>
-          <span class="font-mono text-xs text-muted">
-            显示 <strong id="hk-visible-count" class="font-semibold text-heading">{items.length}</strong> 项
+      <div class="hk-content min-w-0">
+        <div class="hk-content-head">
+          <h2>导航入口</h2>
+          <span class="hk-count">
+            显示 <strong id="hk-visible-count">{items.length}</strong> 项
           </span>
         </div>
 
@@ -175,12 +145,12 @@ const tabs = groups
           }
         </nav>
 
-        <div id="hk-empty" class="hk-card items-center py-10 text-center text-sm text-muted hidden">
-          未找到匹配的导航入口
-        </div>
+        <div id="hk-empty" class="hk-empty hidden">未找到匹配的导航入口</div>
       </div>
     </section>
   </main>
+
+  <SiteFooter />
 </div>
 
 <script>

@@ -1,4 +1,24 @@
-import { initGlanceWidgets } from './glanceWidgets';
+const SHICHEN_LIST = ['子时', '丑时', '寅时', '卯时', '辰时', '巳时', '午时', '未时', '申时', '酉时', '戌时', '亥时'];
+const WEEK_LIST = ['日', '一', '二', '三', '四', '五', '六'];
+
+// 十二时辰实时钟。每 15 秒对一次就够
+function startClock(): () => void {
+  const tick = () => {
+    const now = new Date();
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const elClock = document.getElementById('hk-clock');
+    const elSc = document.getElementById('hk-shichen');
+    const elDate = document.getElementById('hk-date');
+    if (elClock) elClock.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    if (elSc) elSc.textContent = SHICHEN_LIST[Math.floor(((now.getHours() + 1) % 24) / 2)];
+    if (elDate) {
+      elDate.textContent = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} · 周${WEEK_LIST[now.getDay()]}`;
+    }
+  };
+  tick();
+  const timer = window.setInterval(tick, 15000);
+  return () => window.clearInterval(timer);
+}
 
 let activeCleanup: (() => void) | null = null;
 
@@ -8,14 +28,14 @@ function initHacketDashboard(): void {
     activeCleanup = null;
   }
 
-  if (!document.getElementById('hk-clock')) return;
+  const searchInput = document.getElementById('hk-search-input') as HTMLInputElement | null;
+  if (!searchInput) return;
 
-  const cleanupWidgets = initGlanceWidgets();
+  const stopClock = startClock();
 
   // 搜索 + 分组过滤
   let activeGroup = 'all';
   let engine = 'local';
-  const searchInput = document.getElementById('hk-search-input') as HTMLInputElement | null;
   const clearBtn = document.getElementById('hk-search-clear');
   const cards = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-item]'));
   const countEl = document.getElementById('hk-visible-count');
@@ -67,18 +87,16 @@ function initHacketDashboard(): void {
     filterCards();
   });
 
-  searchInput?.addEventListener('input', filterCards);
+  searchInput.addEventListener('input', filterCards);
   clearBtn?.addEventListener('click', () => {
-    if (searchInput) {
-      searchInput.value = '';
-      searchInput.focus();
-    }
+    searchInput.value = '';
+    searchInput.focus();
     filterCards();
   });
 
   document.getElementById('hk-search-form')?.addEventListener('submit', (e) => {
     e.preventDefault();
-    const q = (searchInput?.value || '').trim();
+    const q = (searchInput.value || '').trim();
     if (!q) return;
     if (engine === 'local') {
       const first = cards.find((c) => !c.classList.contains('hidden'));
@@ -95,14 +113,14 @@ function initHacketDashboard(): void {
   const onKeyDown = (e: KeyboardEvent) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
-      searchInput?.focus();
-      searchInput?.select();
+      searchInput.focus();
+      searchInput.select();
     }
   };
   document.addEventListener('keydown', onKeyDown);
 
   activeCleanup = () => {
-    cleanupWidgets();
+    stopClock();
     document.removeEventListener('keydown', onKeyDown);
   };
 }

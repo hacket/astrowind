@@ -1,0 +1,21 @@
+---
+import { Icon } from 'astro-icon/components';
+
+import { APP_BLOG, SITE } from 'astrowind:config';
+import { getAsset } from '~/utils/permalinks';
+
+const showRss = Boolean(APP_BLOG?.isEnabled && APP_BLOG.list.isEnabled);
+---
+
+<footer class="hk-footer">
+  <div class="hk-container flex flex-wrap items-center justify-between gap-3 py-6 text-xs text-muted">
+    <span>© {new Date().getFullYear()} {SITE?.name || 'Hacket'}</span>
+    {
+      showRss && (
+        <a class="hk-icon-btn" href={getAsset('/rss.xml')} aria-label="RSS Feed">
+          <Icon name="tabler:rss" class="h-4 w-4" />
+        </a>
+      )
+    }
+  </div>
+</footer>

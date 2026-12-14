@@ -1,0 +1,36 @@
+---
+import { Icon } from 'astro-icon/components';
+
+import BrandMark from '~/components/BrandMark.astro';
+import ToggleTheme from '~/components/common/ToggleTheme.astro';
+
+import { APP_BLOG } from 'astrowind:config';
+import { getAsset, getBlogPermalink, getHomePermalink } from '~/utils/permalinks';
+
+// 首页和博客共用的顶栏：品牌、博客、RSS、主题切换。链接少，窄屏不需要折叠菜单
+const showBlog = Boolean(APP_BLOG?.isEnabled && APP_BLOG.list.isEnabled);
+---
+
+<header class="hk-header">
+  <div class="hk-container flex h-12 items-center justify-between gap-3">
+    <a class="hk-brand" href={getHomePermalink()}>
+      <BrandMark />
+    </a>
+
+    <nav class="hk-header-nav" aria-label="站点导航">
+      {
+        showBlog && (
+          <>
+            <a class="hk-header-link" href={getBlogPermalink()}>
+              博客
+            </a>
+            <a class="hk-icon-btn" href={getAsset('/rss.xml')} aria-label="RSS Feed">
+              <Icon name="tabler:rss" class="h-4 w-4" />
+            </a>
+          </>
+        )
+      }
+      <ToggleTheme class="hk-icon-btn" iconClass="h-4 w-4" label="切换深色和浅色模式" />
+    </nav>
+  </div>
+</header>

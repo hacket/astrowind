@@ -1,13 +1,16 @@
-/* Hacket 首页内容组件：十二时辰状态卡与搜索/引擎区布局。
-   搜索框与引擎切换的玻璃材质、清除按钮与滑块镜头由 glisse SearchField / SegmentedControl 提供。 */
+/* Hacket 首页的内容组件：状态卡（时钟）和搜索条。
+   页面外壳和基础控件见 hacket-dashboard.css。 */
 
 /* ---------- 状态卡 ---------- */
-/* 金色光晕放在 ::before，不占用 glisse 的 ::after 按压高光或 background-image (--lg-rim) */
-.hk-clock-card::before {
+/* 时辰钟是主卡：右上角带一团主色光晕 */
+.hk-clock-card {
+  border-color: color-mix(in srgb, var(--aw-color-primary) 30%, var(--hacket-border));
+}
+
+.hk-clock-card::after {
   content: '';
   position: absolute;
   inset: 0;
-  z-index: 0;
   border-radius: inherit;
   pointer-events: none;
   background: radial-gradient(
@@ -15,11 +18,6 @@
     color-mix(in srgb, var(--aw-color-primary) 24%, transparent),
     transparent 70%
   );
-}
-
-.hk-clock-card > * {
-  position: relative;
-  z-index: 1;
 }
 
 .hk-clock {
@@ -49,9 +47,9 @@
   align-items: center;
   height: 1.75rem;
   padding: 0 0.625rem;
-  border: 1px solid color-mix(in srgb, var(--aw-color-primary) 42%, transparent);
+  border: 1px solid color-mix(in srgb, var(--aw-color-primary) 40%, transparent);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--aw-color-primary) 16%, transparent);
+  background: color-mix(in srgb, var(--aw-color-primary) 14%, transparent);
   color: var(--aw-color-primary);
   font-size: 0.875rem;
   font-weight: 600;
@@ -66,6 +64,7 @@
   letter-spacing: 0.08em;
 }
 
+/* 只动 transform 和 opacity，交给合成器，不触发重绘 */
 .hk-dot--pulse {
   position: relative;
 }
@@ -90,23 +89,85 @@
   }
 }
 
-/* ---------- 搜索条与引擎切换 ---------- */
-.hk-search-form {
-  min-width: 0;
-}
-
-.hk-search-form .lg-input {
-  width: 100%;
-  max-width: none;
-}
-
-.hk-engine-wrap {
+/* ---------- 搜索条 ---------- */
+.hk-search {
   display: flex;
-  flex-shrink: 0;
+  flex: 1;
+  align-items: center;
+  gap: 0.625rem;
+  height: 3rem;
+  padding: 0 0.75rem 0 1rem;
+  border: 1px solid var(--hacket-border);
+  border-radius: 1rem;
+  background: var(--hacket-surface);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
 }
 
-@media (width < 40rem) {
-  .hk-engine-wrap .lg-segmented {
-    width: 100%;
-  }
+.hk-search:focus-within {
+  border-color: var(--aw-color-primary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--aw-color-primary) 18%, transparent);
+}
+
+.hk-search-icon {
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--aw-color-text-muted);
+}
+
+.hk-search-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--aw-color-text-heading);
+  font-size: 0.9375rem;
+}
+
+.hk-search-input::placeholder {
+  color: var(--aw-color-text-muted);
+}
+
+/* 引擎切换：分段按钮。选中态由 glanceClient.ts 写 aria-pressed */
+.hk-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--hacket-border);
+  border-radius: 1rem;
+  background: var(--hacket-surface);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.hk-seg-btn {
+  height: 2rem;
+  padding: 0 0.875rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: transparent;
+  color: var(--aw-color-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.hk-seg-btn:hover {
+  color: var(--aw-color-text-heading);
+}
+
+.hk-seg-btn[aria-pressed='true'] {
+  background: var(--aw-color-primary);
+  color: var(--primary-foreground);
+  box-shadow: 0 4px 16px -6px var(--aw-color-primary);
 }

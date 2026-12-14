@@ -1,6 +1,5 @@
 /* Hacket · 聚宝盆极客导航主题（独立文件，便于上游 AstroWind 无冲突合并）。
-   这里只放 token 和品牌印记。首页组件样式在 hacket-dashboard.css、hacket-widgets.css、hacket-nav.css，
-   全站壁纸与静态页水玻璃样式在 hacket-glass.css。 */
+   这里只放 token 和品牌印记。首页组件样式在 hacket-dashboard.css、hacket-widgets.css、hacket-nav.css。 */
 
 :root {
   /* 亮色：暖米白底，深金强调（WCAG AA）。金色在亮底上要够深才够对比 */
@@ -16,42 +15,23 @@
 
   --aw-color-text-heading: rgb(15 23 42);
   --aw-color-text-default: rgb(51 65 85);
-  --aw-color-text-muted: rgb(71 85 105);
+  --aw-color-text-muted: rgb(91 103 121);
   --aw-color-bg-page: rgb(250 247 241); /* #FAF7F1 */
   --aw-color-bg-page-dark: rgb(7 10 18);
 
   --primary-foreground: #ffffff;
   --secondary-foreground: #ffffff;
 
-  /* 玻璃面：半透明，叠在全站同源壁纸衬底上 */
-  --hacket-surface: rgb(255 255 255 / 58%);
-  --hacket-surface-strong: rgb(255 255 255 / 80%);
+  /* 玻璃面：半透明，叠在页面光斑和网格上 */
+  --hacket-surface: rgb(255 255 255 / 70%);
+  --hacket-surface-strong: rgb(255 255 255 / 92%);
   --hacket-subtle: rgb(15 23 42 / 5%);
-  --hacket-border: rgb(15 23 42 / 12%);
+  --hacket-border: rgb(15 23 42 / 10%);
   --hacket-border-hover: rgb(154 98 6 / 55%);
-  --hacket-shine: rgb(255 255 255 / 88%);
+  --hacket-shine: rgb(255 255 255 / 90%);
   --hacket-grid: rgb(15 23 42 / 5%);
-  --hacket-aura-1: rgb(246 196 83 / 24%);
+  --hacket-aura-1: rgb(246 196 83 / 26%);
   --hacket-aura-2: rgb(45 212 191 / 14%);
-
-  /* 全站静态页纯 CSS 水玻璃 token（与 glisse 视觉对齐） */
-  --aw-glass-bg: rgb(255 253 248 / 58%);
-  --aw-glass-bg-strong: rgb(255 253 248 / 78%);
-  --aw-glass-reading-bg: rgb(255 253 248 / 88%);
-  --aw-glass-border: rgb(255 255 255 / 62%);
-  --aw-glass-outline: rgb(15 23 42 / 10%);
-  --aw-glass-shine: rgb(255 255 255 / 85%);
-  --aw-glass-shadow: 0 20px 44px -24px rgb(15 23 42 / 22%), 0 2px 8px -2px rgb(15 23 42 / 8%);
-
-  /* glisse Liquid Glass 公开主题 token */
-  --lg-fill: #9a6206;
-  --lg-on: #0f766e;
-  --lg-destructive: #be123c;
-  --lg-foreground: rgb(15 23 42);
-  --lg-glass: rgb(255 253 248 / 0.56);
-  --lg-rim-shine: 0.36;
-  --lg-glass-dispersion: 0.6;
-  --lg-corner-shape: squircle;
 
   /* 六界的强调色。变量名是 hacket-nav.json 里的分组 key 加 --group- 前缀 */
   --group-own: #0f766e;
@@ -62,8 +42,7 @@
   --group-spirit: #157038;
 }
 
-.dark,
-[data-theme='dark'] {
+.dark {
   /* 暗色：深空蓝底，金色和青绿强调（WCAG AA） */
   --aw-color-primary: rgb(246 196 83); /* #F6C453 金 */
   --aw-color-secondary: rgb(45 212 191); /* #2DD4BF 青绿 */
@@ -71,42 +50,23 @@
   --aw-color-link: rgb(246 196 83);
 
   --aw-color-text-heading: rgb(241 244 251);
-  --aw-color-text-default: rgb(198 206 224);
-  --aw-color-text-muted: rgb(152 162 184);
+  --aw-color-text-default: rgb(182 190 210);
+  --aw-color-text-muted: rgb(127 136 158);
   --aw-color-bg-page: rgb(7 10 18);
 
   /* 强调色是亮色，按钮上的文字要用深色才够对比 */
   --primary-foreground: #1a1305;
   --secondary-foreground: #042f2e;
 
-  --hacket-surface: rgb(16 22 38 / 48%);
-  --hacket-surface-strong: rgb(24 32 54 / 64%);
-  --hacket-subtle: rgb(255 255 255 / 7%);
-  --hacket-border: rgb(255 255 255 / 14%);
-  --hacket-border-hover: rgb(246 196 83 / 62%);
-  --hacket-shine: rgb(255 255 255 / 22%);
+  --hacket-surface: rgb(255 255 255 / 4%);
+  --hacket-surface-strong: rgb(255 255 255 / 8%);
+  --hacket-subtle: rgb(255 255 255 / 6%);
+  --hacket-border: rgb(255 255 255 / 10%);
+  --hacket-border-hover: rgb(246 196 83 / 60%);
+  --hacket-shine: rgb(255 255 255 / 16%);
   --hacket-grid: rgb(255 255 255 / 4%);
-  --hacket-aura-1: rgb(246 196 83 / 24%);
-  --hacket-aura-2: rgb(45 212 191 / 12%);
-
-  /* 全站静态页纯 CSS 水玻璃 token（暗色） */
-  --aw-glass-bg: rgb(14 20 35 / 56%);
-  --aw-glass-bg-strong: rgb(16 22 38 / 74%);
-  --aw-glass-reading-bg: rgb(10 15 27 / 86%);
-  --aw-glass-border: rgb(255 255 255 / 16%);
-  --aw-glass-outline: rgb(255 255 255 / 10%);
-  --aw-glass-shine: rgb(255 255 255 / 24%);
-  --aw-glass-shadow: 0 24px 52px -28px rgb(0 0 0 / 72%), 0 2px 10px -2px rgb(0 0 0 / 40%);
-
-  /* glisse Liquid Glass 公开主题 token（暗色） */
-  --lg-fill: #f6c453;
-  --lg-on: #2dd4bf;
-  --lg-destructive: #fb7185;
-  --lg-foreground: rgb(241 244 251);
-  --lg-glass: rgb(20 26 42 / 0.48);
-  --lg-rim-shine: 0.2;
-  --lg-glass-dispersion: 0.65;
-  --lg-corner-shape: squircle;
+  --hacket-aura-1: rgb(246 196 83 / 26%);
+  --hacket-aura-2: rgb(45 212 191 / 10%);
 
   --group-own: #2dd4bf;
   --group-divine: #fb7185;
@@ -116,12 +76,6 @@
   --group-spirit: #4ade80;
 
   color-scheme: dark;
-}
-
-/* 暗色模式下 glisse filled 按钮背景是亮金色，前景需切深色以满足 WCAG AA */
-.dark .lg-button[data-variant='filled'],
-[data-theme='dark'] .lg-button[data-variant='filled'] {
-  color: var(--primary-foreground);
 }
 
 ::selection {

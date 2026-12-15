@@ -5,7 +5,7 @@ import { getHomePermalink } from '~/utils/permalinks';
 const title = `Error 404`;
 ---
 
-<Layout metadata={{ title }}>
+<Layout metadata={{ title, robots: { index: false, follow: false } }}>
   <section class="hk-doc hk-404">
     <p class="hk-404-code" aria-hidden="true">404</p>
     <h1 class="hk-404-title">Sorry, we couldn't find this page.</h1>

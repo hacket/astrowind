@@ -1,5 +1,8 @@
-import path from 'path';
-import { fileURLToPath } from 'url';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import yaml from 'js-yaml';
 
 import { defineConfig, fontProviders } from 'astro/config';
 
@@ -18,6 +21,16 @@ import astrowind from './vendor/integration';
 import { readingTimeRemarkPlugin, responsiveTablesRehypePlugin } from './src/utils/frontmatter';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+// Tag pages are served as noindex (see apps.blog.tag in src/config.yaml), so they
+// must stay out of the sitemap as well. The site config is read here because
+// 'astrowind:config' only exists once the integration has started.
+const siteConfig = yaml.load(fs.readFileSync(path.join(__dirname, 'src/config.yaml'), 'utf8')) as {
+  apps?: { blog?: { tag?: { pathname?: string; robots?: { index?: boolean } } } };
+};
+const tagConfig = siteConfig.apps?.blog?.tag;
+const tagNoindex = Boolean(tagConfig && tagConfig.robots?.index === false);
+const tagPath = `/${tagConfig?.pathname ?? 'tag'}/`;
 
 const hasExternalScripts = false;
 const whenExternalScripts = (items: (() => AstroIntegration) | (() => AstroIntegration)[] = []) =>
@@ -59,7 +72,9 @@ export default defineConfig({
   ],
 
   integrations: [
-    sitemap(),
+    sitemap({
+      filter: (page) => !(tagNoindex && new URL(page).pathname.startsWith(tagPath)),
+    }),
     mdx(),
     icon({
       // Local SVG icons (used as <Icon name="file-name" />) live next to the other assets.

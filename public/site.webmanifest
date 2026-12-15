@@ -1,6 +1,7 @@
 {
   "name": "Hacket",
   "short_name": "Hacket",
+  "lang": "zh-CN",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

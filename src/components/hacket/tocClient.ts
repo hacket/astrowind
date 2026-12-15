@@ -43,10 +43,9 @@ function initTableOfContents(): void {
         current = heading;
       }
     }
+    // 当前小节只记在 aria-current 上，样式在 hacket-blog.css 里
     links.forEach((link) => {
-      const active = link.dataset.target === current.id;
-      link.classList.toggle('is-active', active);
-      if (active) link.setAttribute('aria-current', 'location');
+      if (link.dataset.target === current.id) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
   };

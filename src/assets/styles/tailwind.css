@@ -9,8 +9,8 @@
    shadcn.css: it overrides --primary-foreground at the same specificity. */
 @import './hacket-theme.css';
 
-/* Hacket dashboard components. `layer(components)` keeps single-class utilities
-   such as `hidden` and `flex-1` above these rules. */
+/* Hacket components: site chrome, dashboard, blog. `layer(components)` keeps
+   single-class utilities such as `hidden` and `flex-1` above these rules. */
 @import './hacket-dashboard.css' layer(components);
 @import './hacket-widgets.css' layer(components);
 @import './hacket-nav.css' layer(components);
@@ -142,8 +142,27 @@
   margin-top: 0;
 }
 
-/* Blog prose: inline code without the typography plugin's backticks, and
-   code blocks that follow the light/dark theme (Shiki dual themes). */
+/* Blog prose. Unlayered on purpose: it must win over the typography plugin's
+   own palette, which lives in the utilities layer. */
+.hk-prose {
+  --tw-prose-body: var(--aw-color-text-default);
+  --tw-prose-headings: var(--aw-color-text-heading);
+  --tw-prose-lead: var(--aw-color-text-default);
+  --tw-prose-links: var(--aw-color-primary);
+  --tw-prose-bold: var(--aw-color-text-heading);
+  --tw-prose-counters: var(--aw-color-text-muted);
+  --tw-prose-bullets: var(--aw-color-text-muted);
+  --tw-prose-hr: var(--hacket-border);
+  --tw-prose-quotes: var(--aw-color-text-heading);
+  --tw-prose-quote-borders: var(--hacket-border-hover);
+  --tw-prose-captions: var(--aw-color-text-muted);
+  --tw-prose-code: var(--aw-color-text-heading);
+  --tw-prose-th-borders: var(--hacket-border-hover);
+  --tw-prose-td-borders: var(--hacket-border);
+}
+
+/* Inline code without the typography plugin's backticks, and code blocks that
+   follow the light/dark theme (Shiki dual themes). */
 .prose :where(code):not(:where(pre *)) {
   background-color: color-mix(in oklab, var(--aw-color-text-default) 8%, transparent);
   border-radius: 0.25rem;

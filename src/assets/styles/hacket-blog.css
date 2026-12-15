@@ -166,7 +166,7 @@
   margin-top: 2.5rem;
 }
 
-/* ---------- 目录：xl 起出现在正文右侧，跟随滚动 ---------- */
+/* ---------- 目录：80rem 起出现在正文右侧，跟随滚动。没有条目时整块不占位 ---------- */
 .hk-toc {
   display: none;
 }
@@ -214,12 +214,12 @@
 }
 
 @media (width >= 80rem) {
-  .hk-article-layout {
+  .hk-article-layout:has(.hk-toc li) {
     grid-template-columns: minmax(0, 65ch) 14rem;
     gap: 4rem;
   }
 
-  .hk-toc {
+  .hk-toc:has(li) {
     position: sticky;
     top: 5rem;
     align-self: start;

@@ -71,7 +71,10 @@ function initTableOfContents(): void {
   };
 }
 
-document.addEventListener('astro:page-load', initTableOfContents);
+// 首次加载由模块自己初始化；之后每次换页都在 astro:after-swap 时初始化，
+// 过渡动画看到的就是已经填好的目录（astro:page-load 要等动画结束才触发）
+initTableOfContents();
+document.addEventListener('astro:after-swap', initTableOfContents);
 document.addEventListener('astro:before-swap', () => {
   if (tocCleanup) {
     tocCleanup();

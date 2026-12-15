@@ -1,6 +1,8 @@
 ---
 import SiteHeader from '~/components/hacket/SiteHeader.astro';
 import SiteFooter from '~/components/hacket/SiteFooter.astro';
+import { Icon } from 'astro-icon/components';
+
 import navData from '~/data/hacket-nav.json';
 
 const { groups, items } = navData;
@@ -34,19 +36,7 @@ const tabs = groups
     <!-- 命令栏：站内筛选，或切到 Google、GitHub、B站。选中态由 glanceClient.ts 写 aria-pressed -->
     <section class="hk-command" aria-label="搜索">
       <form id="hk-search-form" class="hk-search" role="search">
-        <svg
-          class="hk-search-icon"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <circle cx="11" cy="11" r="7"></circle>
-          <path d="m21 21-4.3-4.3"></path>
-        </svg>
+        <Icon name="tabler:search" class="hk-search-icon" />
         <input
           id="hk-search-input"
           type="text"
@@ -98,7 +88,7 @@ const tabs = groups
         }
       </div>
 
-      <div class="hk-content min-w-0">
+      <div class="min-w-0">
         <div class="hk-content-head">
           <h2>导航入口</h2>
           <span class="hk-count" role="status">

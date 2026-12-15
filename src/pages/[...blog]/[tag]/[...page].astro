@@ -1,5 +1,6 @@
 ---
 import type { InferGetStaticPropsType, GetStaticPaths } from 'astro';
+import { SITE } from 'astrowind:config';
 import { blogTagRobots, getStaticPathsBlogTag } from '~/utils/blog';
 
 import Layout from '~/layouts/PageLayout.astro';
@@ -30,7 +31,7 @@ const breadcrumbs = [
 
 const metadata = {
   title: `Posts by tag '${tag.title}'${currentPage > 1 ? ` — Page ${currentPage}` : ''}`,
-  description: `Articles tagged ${tag.title} on the AstroWind blog.`,
+  description: `${SITE.name} 的博客里带有「${tag.title}」标签的文章。`,
   robots: {
     index: blogTagRobots?.index,
     follow: blogTagRobots?.follow,

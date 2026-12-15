@@ -96,7 +96,7 @@ const breadcrumbs = [
     <div class="hk-article-layout">
       <div class="hk-measure">
         <Breadcrumbs hideCurrent items={breadcrumbs} />
-        <SinglePost post={{ ...post, image: image }} url={url}>
+        <SinglePost post={post} url={url}>
           {post.Content && <post.Content />}
         </SinglePost>
         <ToBlogLink />

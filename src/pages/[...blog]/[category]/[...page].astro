@@ -1,5 +1,6 @@
 ---
 import type { InferGetStaticPropsType, GetStaticPaths } from 'astro';
+import { SITE } from 'astrowind:config';
 import { blogCategoryRobots, getStaticPathsBlogCategory } from '~/utils/blog';
 
 import Layout from '~/layouts/PageLayout.astro';
@@ -30,7 +31,7 @@ const breadcrumbs = [
 
 const metadata = {
   title: `Category '${category.title}'${currentPage > 1 ? ` — Page ${currentPage}` : ''}`,
-  description: `Articles in the ${category.title} category of the AstroWind blog.`,
+  description: `${SITE.name} 的博客里「${category.title}」分类下的文章。`,
   robots: {
     index: blogCategoryRobots?.index,
     follow: blogCategoryRobots?.follow,

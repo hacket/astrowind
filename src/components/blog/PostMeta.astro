@@ -1,0 +1,48 @@
+---
+// 文章的元信息行：日期 · 更新时间 · 分类 · 阅读时长。列表和文章页共用
+import { getPermalink } from '~/utils/permalinks';
+import { getFormattedDate } from '~/utils/utils';
+
+import type { Post } from '~/types';
+
+interface Props {
+  post: Post;
+  /** 文章页显示更新时间，列表里不显示 */
+  showUpdated?: boolean;
+}
+
+const { post, showUpdated = false } = Astro.props;
+const { publishDate } = post;
+const updated = showUpdated ? post.updateDate : undefined;
+const isUpdated = Boolean(updated && updated.getTime() !== publishDate.getTime());
+---
+
+<div class="hk-post-meta">
+  <time datetime={publishDate.toISOString()}>{getFormattedDate(publishDate)}</time>
+  {
+    isUpdated && (
+      <>
+        <span aria-hidden="true">·</span>
+        <span>
+          Updated <time datetime={updated?.toISOString()}>{updated && getFormattedDate(updated)}</time>
+        </span>
+      </>
+    )
+  }
+  {
+    post.category && (
+      <>
+        <span aria-hidden="true">·</span>
+        <a href={getPermalink(post.category.slug, 'category')}>{post.category.title}</a>
+      </>
+    )
+  }
+  {
+    post.readingTime && (
+      <>
+        <span aria-hidden="true">·</span>
+        <span>{post.readingTime} min read</span>
+      </>
+    )
+  }
+</div>

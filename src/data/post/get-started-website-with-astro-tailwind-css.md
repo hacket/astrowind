@@ -1,6 +1,6 @@
 ---
 publishDate: 2026-08-24T00:00:00Z
-author: John Smith
+lang: en
 title: Get started with AstroWind to create a website using Astro and Tailwind CSS
 excerpt: Build a site with the free AstroWind template for Astro and Tailwind CSS. Create the project, edit the home page, publish a post and deploy it.
 image: https://images.unsplash.com/photo-1502101872923-d48509bff386?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80

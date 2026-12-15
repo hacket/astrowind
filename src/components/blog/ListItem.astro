@@ -1,44 +1,29 @@
 ---
+import PostMeta from '~/components/blog/PostMeta.astro';
 import PostTags from '~/components/blog/Tags.astro';
 
 import { APP_BLOG } from 'astrowind:config';
 import type { Post } from '~/types';
 
 import { getPermalink } from '~/utils/permalinks';
-import { getFormattedDate } from '~/utils/utils';
 
 export interface Props {
   post: Post;
+  /** 列表页在 h1 下面用 h2；文章页的相关文章在它自己的标题下面用 h3 */
+  headingLevel?: 'h2' | 'h3';
 }
 
-const { post } = Astro.props;
+const { post, headingLevel = 'h2' } = Astro.props;
+const Heading = headingLevel;
 const link = APP_BLOG?.post?.isEnabled ? getPermalink(post.permalink, 'post') : '';
 ---
 
-<article class="hk-post">
-  <div class="hk-post-meta">
-    <time datetime={post.publishDate.toISOString()}>{getFormattedDate(post.publishDate)}</time>
-    {
-      post.category && (
-        <>
-          <span aria-hidden="true">·</span>
-          <a href={getPermalink(post.category.slug, 'category')}>{post.category.title}</a>
-        </>
-      )
-    }
-    {
-      post.readingTime && (
-        <>
-          <span aria-hidden="true">·</span>
-          <span>{post.readingTime} min read</span>
-        </>
-      )
-    }
-  </div>
+<article class="hk-post" lang={post.lang}>
+  <PostMeta post={post} />
 
-  <h2 class="hk-post-title">
+  <Heading class="hk-post-title">
     {link ? <a href={link}>{post.title}</a> : post.title}
-  </h2>
+  </Heading>
 
   {post.excerpt && <p class="hk-post-excerpt">{post.excerpt}</p>}
 

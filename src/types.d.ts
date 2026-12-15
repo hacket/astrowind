@@ -23,6 +23,8 @@ export interface Post {
   category?: Taxonomy;
   tags?: Taxonomy[];
   author?: string;
+  /** Content language (BCP 47). Empty means the site language. */
+  lang?: string;
 
   metadata?: MetaData;
 

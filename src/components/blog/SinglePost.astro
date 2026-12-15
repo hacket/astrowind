@@ -1,9 +1,7 @@
 ---
+import PostMeta from '~/components/blog/PostMeta.astro';
 import PostTags from '~/components/blog/Tags.astro';
 import SocialShare from '~/components/common/SocialShare.astro';
-
-import { getPermalink } from '~/utils/permalinks';
-import { getFormattedDate } from '~/utils/utils';
 
 import type { Post } from '~/types';
 
@@ -15,39 +13,9 @@ export interface Props {
 const { post, url } = Astro.props;
 ---
 
-<article>
+<article lang={post.lang}>
   <header class="mt-6">
-    <div class="hk-post-meta">
-      <time datetime={post.publishDate.toISOString()} class="inline-block">
-        {getFormattedDate(post.publishDate)}
-      </time>
-      {
-        post.updateDate && post.updateDate.getTime() !== post.publishDate.getTime() && (
-          <>
-            <span aria-hidden="true">·</span>
-            <span class="inline-block">
-              Updated <time datetime={post.updateDate.toISOString()}>{getFormattedDate(post.updateDate)}</time>
-            </span>
-          </>
-        )
-      }
-      {
-        post.category && (
-          <>
-            <span aria-hidden="true">·</span>
-            <a href={getPermalink(post.category.slug, 'category')}>{post.category.title}</a>
-          </>
-        )
-      }
-      {
-        post.readingTime && (
-          <>
-            <span aria-hidden="true">·</span>
-            <span>{post.readingTime} min read</span>
-          </>
-        )
-      }
-    </div>
+    <PostMeta post={post} showUpdated />
 
     <h1 class="hk-article-title">{post.title}</h1>
 
@@ -63,7 +31,7 @@ const { post, url } = Astro.props;
   </div>
 
   <div class="hk-article-footer">
-    <PostTags tags={post.tags} class="mb-0" />
+    <PostTags tags={post.tags} />
     <SocialShare url={url} text={post.title} />
   </div>
 </article>

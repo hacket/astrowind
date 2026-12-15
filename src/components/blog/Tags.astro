@@ -4,38 +4,28 @@ import { getPermalink } from '~/utils/permalinks';
 import { APP_BLOG } from 'astrowind:config';
 import type { Post } from '~/types';
 
-export interface Props {
+interface Props {
   tags: Post['tags'];
-  class?: string;
-  title?: string | undefined;
-  isCategory?: boolean;
 }
 
-const { tags, class: className = 'text-sm', title = undefined, isCategory = false } = Astro.props;
+const { tags } = Astro.props;
 ---
 
 {
   tags && Array.isArray(tags) && (
-    <>
-      {title !== undefined && (
-        <span class="align-super font-normal underline underline-offset-4 decoration-2 dark:text-slate-400">
-          {title}
-        </span>
-      )}
-      <ul class={className}>
-        {tags.map((tag) => (
-          <li class="hk-tag">
-            {!APP_BLOG?.tag?.isEnabled ? (
-              tag.title
-            ) : (
-              <a href={getPermalink(tag.slug, isCategory ? 'category' : 'tag')}>
-                <span aria-hidden="true">#</span>
-                {tag.title}
-              </a>
-            )}
-          </li>
-        ))}
-      </ul>
-    </>
+    <ul>
+      {tags.map((tag) => (
+        <li class="hk-tag">
+          {!APP_BLOG?.tag?.isEnabled ? (
+            tag.title
+          ) : (
+            <a href={getPermalink(tag.slug, 'tag')}>
+              <span aria-hidden="true">#</span>
+              {tag.title}
+            </a>
+          )}
+        </li>
+      ))}
+    </ul>
   )
 }

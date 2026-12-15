@@ -129,8 +129,9 @@ const tabs = groups
                     <span class="hk-tile-name">
                       <span class="truncate">{item.name}</span>
                       {item.pinned && (
-                        <span class="hk-pin" title="常用" aria-hidden="true">
-                          ★
+                        <span class="hk-pin" title="常用">
+                          <span aria-hidden="true">★</span>
+                          <span class="sr-only">常用</span>
                         </span>
                       )}
                     </span>

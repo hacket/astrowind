@@ -63,6 +63,8 @@ const postCollection = defineCollection({
     category: z.string().optional(),
     tags: z.array(z.string()).optional(),
     author: z.string().optional(),
+    /** Content language (BCP 47). Leave it out when the post is written in the site language. */
+    lang: z.string().optional(),
 
     metadata: metadataDefinition(),
   }),

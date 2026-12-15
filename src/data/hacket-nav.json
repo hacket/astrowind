@@ -39,7 +39,7 @@
       "id": "own-prompt",
       "name": "提示词优化器",
       "desc": "提示词一键优化与迭代",
-      "url": "https://prompt-optimizer.shengfanzeng.workers.dev/",
+      "url": "https://prompt-opt.hacket.app/",
       "group": "own",
       "glyph": "PO",
       "pinned": false
@@ -48,9 +48,18 @@
       "id": "own-capture",
       "name": "Obsidian AI 工作台",
       "desc": "闪念速记与链接采集",
-      "url": "https://ob-capture.shengfanzeng.workers.dev/",
+      "url": "https://capture.hacket.app/",
       "group": "own",
       "glyph": "OB",
+      "pinned": false
+    },
+    {
+      "id": "own-vault",
+      "name": "NodeWarden",
+      "desc": "自托管密码库",
+      "url": "https://nodewarden.hacket.app/",
+      "group": "own",
+      "glyph": "NW",
       "pinned": false
     },
     {

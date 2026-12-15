@@ -9,7 +9,7 @@ metadata:
   title:
     default: Hacket
     template: '%s — Hacket'
-  description: 'Hacket 极客聚宝导航与个人数字工作台。'
+  description: 'Hacket 极客导航与个人博客。'
   robots:
     index: true
     follow: true

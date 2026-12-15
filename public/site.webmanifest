@@ -1,11 +1,11 @@
 {
-  "name": "Hacket · 聚宝盆",
-  "short_name": "聚宝盆",
+  "name": "Hacket",
+  "short_name": "Hacket",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#070a12",
-  "theme_color": "#070a12",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
   "icons": [
     {
       "src": "/icons/android-chrome-192x192.png",

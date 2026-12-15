@@ -28,7 +28,7 @@
   "items": [
     {
       "id": "own-nav",
-      "name": "Hacket 聚宝盆",
+      "name": "Hacket 导航",
       "desc": "导航与博客，就是本站",
       "url": "https://astrowind.shengfanzeng.workers.dev/",
       "group": "own",

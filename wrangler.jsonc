@@ -5,6 +5,9 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "astrowind",
+  // With routes present, Wrangler turns the workers.dev address off by default.
+  // Keep it on so existing links to the old address keep working.
+  "workers_dev": true,
   "routes": [
     {
       "pattern": "home.hacket.app",

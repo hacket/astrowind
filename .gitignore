@@ -26,3 +26,7 @@ pnpm-lock.yaml
 pnpm-workspace.yaml
 
 .astro
+# local-only working files: wrangler scratch output, Playwright MCP artifacts, the task plan
+.wrangler/
+.playwright-mcp/
+tasks/

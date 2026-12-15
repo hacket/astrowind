@@ -6,6 +6,8 @@ export default {
   tabWidth: 2,
   trailingComma: 'es5',
   useTabs: false,
+  // The working tree is checked out with CRLF on Windows (core.autocrlf), LF in CI and on Cloudflare.
+  endOfLine: 'auto',
 
   plugins: ['prettier-plugin-astro'],
 

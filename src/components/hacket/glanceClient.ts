@@ -1,6 +1,13 @@
 const SHICHEN_LIST = ['子时', '丑时', '寅时', '卯时', '辰时', '巳时', '午时', '未时', '申时', '酉时', '戌时', '亥时'];
 const WEEK_LIST = ['日', '一', '二', '三', '四', '五', '六'];
 
+// 外部引擎的搜索地址，回车时把关键词接在后面。站内引擎直接打开第一个匹配的站点
+const ENGINE_URLS: Record<string, string> = {
+  google: 'https://www.google.com/search?q=',
+  github: 'https://github.com/search?q=',
+  bilibili: 'https://search.bilibili.com/all?keyword=',
+};
+
 // 十二时辰实时钟。每 15 秒对一次就够
 function startClock(): () => void {
   const tick = () => {
@@ -101,12 +108,9 @@ function initHacketDashboard(): void {
     if (engine === 'local') {
       const first = cards.find((c) => !c.classList.contains('hidden'));
       if (first) window.open(first.href, '_blank', 'noopener,noreferrer');
-    } else if (engine === 'google') {
-      window.open(`https://www.google.com/search?q=${encodeURIComponent(q)}`, '_blank', 'noopener,noreferrer');
-    } else if (engine === 'github') {
-      window.open(`https://github.com/search?q=${encodeURIComponent(q)}`, '_blank', 'noopener,noreferrer');
-    } else if (engine === 'bilibili') {
-      window.open(`https://search.bilibili.com/all?keyword=${encodeURIComponent(q)}`, '_blank', 'noopener,noreferrer');
+    } else {
+      const url = ENGINE_URLS[engine];
+      if (url) window.open(url + encodeURIComponent(q), '_blank', 'noopener,noreferrer');
     }
   });
 
@@ -125,7 +129,10 @@ function initHacketDashboard(): void {
   };
 }
 
-document.addEventListener('astro:page-load', initHacketDashboard);
+// 首次加载由模块自己初始化；之后每次换页都在 astro:after-swap 时初始化，
+// 这样过渡动画开始时时钟和筛选已经就位（astro:page-load 要等动画结束才触发）
+initHacketDashboard();
+document.addEventListener('astro:after-swap', initHacketDashboard);
 document.addEventListener('astro:before-swap', () => {
   if (activeCleanup) {
     activeCleanup();

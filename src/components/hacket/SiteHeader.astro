@@ -4,11 +4,11 @@ import { Icon } from 'astro-icon/components';
 import BrandMark from '~/components/BrandMark.astro';
 import ToggleTheme from '~/components/common/ToggleTheme.astro';
 
-import { APP_BLOG } from 'astrowind:config';
 import { getAsset, getBlogPermalink, getHomePermalink } from '~/utils/permalinks';
+import { isBlogListRouteEnabled } from '~/utils/blog';
 
 // 首页和博客共用的顶栏：品牌、博客、RSS、主题切换。链接少，窄屏不需要折叠菜单
-const showBlog = Boolean(APP_BLOG?.isEnabled && APP_BLOG.list.isEnabled);
+const showBlog = isBlogListRouteEnabled;
 ---
 
 <header class="hk-header">

@@ -1,5 +1,6 @@
-/* Hacket 站点外壳：页面、容器、顶栏、页脚和基础控件。
-   首页内容样式见 hacket-widgets.css 和 hacket-nav.css。三个文件都由 tailwind.css 引入 `@layer components`。 */
+/* Hacket 站点外壳：页面、容器、顶栏、页脚、基础控件和 404 页。
+   首页内容样式见 hacket-widgets.css 和 hacket-nav.css，博客见 hacket-blog.css。
+   这几个文件都由 tailwind.css 引入 `@layer components`。 */
 
 /* ---------- 页面 ---------- */
 .hk-page {
@@ -44,7 +45,11 @@
 
 .hk-brand {
   display: inline-flex;
+  min-height: 2rem;
   align-items: center;
+  /* 点击区左右各让出 8px，再用负 margin 收回来 */
+  margin-inline: -0.5rem;
+  padding-inline: 0.5rem;
   border-radius: 0.5rem;
   color: var(--aw-color-text-heading);
   text-decoration: none;
@@ -147,26 +152,47 @@
   color: var(--aw-color-text-heading);
 }
 
-/* 键盘焦点统一用主题色描边。命令栏自己画 focus ring */
-.hk-page :is(a, button):focus-visible,
-.hk-footer a:focus-visible {
-  outline: 2px solid var(--aw-color-primary);
-  outline-offset: 2px;
+/* Windows 高对比度主题会抹掉背景色，选中态改用系统描边 */
+@media (forced-colors: active) {
+  :is(.hk-tab, .hk-seg-btn)[aria-pressed='true'],
+  .hk-toc a[aria-current] {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
 }
 
-/* ---------- 动效 ---------- */
-@media (prefers-reduced-motion: reduce) {
-  .hk-header-link,
-  .hk-icon-btn,
-  .hk-seg-btn,
-  .hk-tab,
-  .hk-tile,
-  .hk-tile-arrow,
-  .hk-btn {
-    transition: none;
-  }
+/* ---------- 404 ---------- */
+.hk-404 {
+  display: flex;
+  min-height: 60vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
 
-  .hk-dot--pulse::after {
-    animation: none;
-  }
+.hk-404-code {
+  font-family: var(--aw-font-mono);
+  font-size: 6rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: color-mix(in srgb, var(--aw-color-text-muted) 80%, transparent);
+}
+
+.hk-404-title {
+  margin-top: 1.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--aw-color-text-heading);
+}
+
+.hk-404-text {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  color: var(--aw-color-text-muted);
+}
+
+.hk-404 .hk-btn {
+  margin-top: 1.5rem;
 }

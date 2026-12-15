@@ -161,6 +161,36 @@
   --tw-prose-td-borders: var(--hacket-border);
 }
 
+/* Keyboard focus always gets a theme-colored ring. Unlayered on purpose: it
+   must win over upstream components that ship their own outline: none. */
+:is(.hk-page, .hk-doc, .hk-header, .hk-footer) :is(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--aw-color-primary);
+  outline-offset: 2px;
+}
+
+/* Honor the system's reduced-motion preference. Unlayered and last, so it wins
+   over the transition and animation declared in the component files. */
+@media (prefers-reduced-motion: reduce) {
+  :is(
+    .hk-header-link,
+    .hk-icon-btn,
+    .hk-seg-btn,
+    .hk-tab,
+    .hk-tile,
+    .hk-tile-arrow,
+    .hk-btn,
+    .hk-post-title a,
+    .hk-tag a,
+    .hk-toc a
+  ) {
+    transition: none;
+  }
+
+  .hk-dot--pulse::after {
+    animation: none;
+  }
+}
+
 /* Inline code without the typography plugin's backticks, and code blocks that
    follow the light/dark theme (Shiki dual themes). */
 .prose :where(code):not(:where(pre *)) {

@@ -58,6 +58,14 @@
   color: var(--aw-color-text-muted);
 }
 
+/* 链接的点击区上下各让出 4px，再用负 margin 收回来，行距不变 */
+.hk-post-meta a,
+[aria-label='Breadcrumb'] a {
+  display: inline-block;
+  margin-block: -0.25rem;
+  padding-block: 0.25rem;
+}
+
 .hk-post-meta a {
   color: inherit;
   text-decoration: none;
@@ -105,7 +113,13 @@
   font-size: 0.75rem;
 }
 
+/* 点击区上下各让出 4px、左边让出 4px，再用负 margin 收回来，行距和起点都不变 */
 .hk-tag a {
+  display: inline-block;
+  margin-block: -0.25rem;
+  margin-inline-start: -0.25rem;
+  padding-block: 0.25rem;
+  padding-inline-start: 0.25rem;
   color: var(--aw-color-text-muted);
   text-decoration: none;
   transition: color 150ms ease;
@@ -114,6 +128,24 @@
 .hk-tag a:hover {
   color: var(--aw-color-text-heading);
   text-decoration: underline;
+}
+
+/* ---------- 分享按钮 ---------- */
+.hk-share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  margin-inline-start: 0.125rem;
+  border-radius: 0.5rem;
+  color: var(--aw-color-text-muted);
+  cursor: pointer;
+}
+
+.hk-share-btn:hover {
+  background: var(--hacket-subtle-strong);
+  color: var(--aw-color-text-heading);
 }
 
 /* ---------- 文章页 ---------- */
@@ -239,55 +271,4 @@
 
 .hk-back {
   margin-top: 1.5rem;
-}
-
-.hk-doc :is(a, button, [tabindex]):focus-visible {
-  outline: 2px solid var(--aw-color-primary);
-  outline-offset: 2px;
-}
-
-/* ---------- 404 ---------- */
-.hk-404 {
-  display: flex;
-  min-height: 60vh;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-}
-
-.hk-404-code {
-  font-family: var(--aw-font-mono);
-  font-size: 6rem;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.06em;
-  color: color-mix(in srgb, var(--aw-color-text-muted) 80%, transparent);
-}
-
-.hk-404-title {
-  margin-top: 1.5rem;
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--aw-color-text-heading);
-}
-
-.hk-404-text {
-  margin-top: 0.5rem;
-  font-size: 0.9375rem;
-  color: var(--aw-color-text-muted);
-}
-
-.hk-404 .hk-btn {
-  margin-top: 1.5rem;
-}
-
-/* ---------- 动效 ---------- */
-@media (prefers-reduced-motion: reduce) {
-  .hk-post-title a,
-  .hk-tag a,
-  .hk-toc a,
-  .hk-btn {
-    transition: none;
-  }
 }

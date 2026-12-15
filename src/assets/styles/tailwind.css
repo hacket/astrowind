@@ -14,6 +14,7 @@
 @import './hacket-dashboard.css' layer(components);
 @import './hacket-widgets.css' layer(components);
 @import './hacket-nav.css' layer(components);
+@import './hacket-blog.css' layer(components);
 
 @variant dark (&:where(.dark, .dark *));
 

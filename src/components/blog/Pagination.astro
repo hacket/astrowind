@@ -1,6 +1,5 @@
 ---
 import { Icon } from 'astro-icon/components';
-import Button from '~/components/ui/Button.astro';
 
 export interface Props {
   prevUrl?: string;
@@ -17,18 +16,23 @@ const { prevUrl, nextUrl, prevText = 'Newer posts', nextText = 'Older posts' } =
 
 {
   (prevUrl || nextUrl) && (
-    <div class="container flex">
-      <div class="flex flex-row mx-auto container justify-between">
-        <Button variant="tertiary" class={`md:px-3 px-3 mr-2 ${!prevUrl ? 'invisible' : ''}`} href={prevUrl}>
-          <Icon name="tabler:chevron-left" class="w-6 h-6" />
-          <p class="ml-2">{prevText}</p>
-        </Button>
-
-        <Button variant="tertiary" class={`md:px-3 px-3 ${!nextUrl ? 'invisible' : ''}`} href={nextUrl}>
-          <span class="mr-2">{nextText}</span>
-          <Icon name="tabler:chevron-right" class="w-6 h-6" />
-        </Button>
-      </div>
-    </div>
+    <nav class="hk-pager" aria-label="Posts navigation">
+      {prevUrl ? (
+        <a class="hk-btn" href={prevUrl} rel="prev">
+          <Icon name="tabler:chevron-left" class="h-4 w-4 rtl:rotate-180" />
+          {prevText}
+        </a>
+      ) : (
+        <span />
+      )}
+      {nextUrl ? (
+        <a class="hk-btn" href={nextUrl} rel="next">
+          {nextText}
+          <Icon name="tabler:chevron-right" class="h-4 w-4 rtl:rotate-180" />
+        </a>
+      ) : (
+        <span />
+      )}
+    </nav>
   )
 }

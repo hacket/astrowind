@@ -1,10 +1,10 @@
 ---
+import BlogList from '~/components/blog/List.astro';
+
 import { APP_BLOG } from 'astrowind:config';
 
 import { getRelatedPosts } from '~/utils/blog';
-import BlogHighlightedPosts from '~/components/widgets/BlogHighlightedPosts.astro';
 import type { Post } from '~/types';
-import { getBlogPermalink } from '~/utils/permalinks';
 
 export interface Props {
   post: Post;
@@ -12,20 +12,18 @@ export interface Props {
 
 const { post } = Astro.props;
 
-const relatedPosts = post.tags ? await getRelatedPosts(post, 4) : [];
+// 相关文章按分类和标签的共同项打分。文章没有标签时不出这一栏
+const relatedPosts =
+  post.tags && APP_BLOG.isRelatedPostsEnabled ? await getRelatedPosts(post, APP_BLOG.relatedPostsCount) : [];
 ---
 
 {
-  APP_BLOG.isRelatedPostsEnabled ? (
-    <BlogHighlightedPosts
-      classes={{
-        container:
-          'pt-0 lg:pt-0 md:pt-0 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade',
-      }}
-      title="Related Posts"
-      linkText="View All Posts"
-      linkUrl={getBlogPermalink()}
-      postIds={relatedPosts.map((post) => post.id)}
-    />
-  ) : null
+  relatedPosts.length > 0 && (
+    <section class="hk-related" aria-labelledby="hk-related-title">
+      <h2 id="hk-related-title" class="hk-section-title">
+        Related Posts
+      </h2>
+      <BlogList posts={relatedPosts} />
+    </section>
+  )
 }

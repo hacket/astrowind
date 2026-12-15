@@ -19,6 +19,7 @@ import { truncateAtWord } from '~/utils/utils';
 import type { MetaData } from '~/types';
 import RelatedPosts from '~/components/blog/RelatedPosts.astro';
 import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
+import TableOfContents from '~/components/hacket/TableOfContents.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
 import { SITE } from 'astrowind:config';
 
@@ -91,10 +92,17 @@ const breadcrumbs = [
 
 <Layout metadata={metadata}>
   <StructuredData slot="head" schema={articleSchema} />
-  <Breadcrumbs bar hideCurrent items={breadcrumbs} />
-  <SinglePost post={{ ...post, image: image }} url={url}>
-    {post.Content && <post.Content />}
-  </SinglePost>
-  <ToBlogLink />
-  <RelatedPosts post={post} />
+  <div class="hk-doc">
+    <div class="hk-article-layout">
+      <div class="hk-measure">
+        <Breadcrumbs hideCurrent items={breadcrumbs} />
+        <SinglePost post={{ ...post, image: image }} url={url}>
+          {post.Content && <post.Content />}
+        </SinglePost>
+        <ToBlogLink />
+        <RelatedPosts post={post} />
+      </div>
+      <TableOfContents />
+    </div>
+  </div>
 </Layout>

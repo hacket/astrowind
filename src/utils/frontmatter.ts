@@ -26,6 +26,8 @@ export const responsiveTablesRehypePlugin: RehypePlugin = () => {
           tagName: 'div',
           properties: {
             style: 'overflow:auto',
+            // 窄屏时表格在这里横向滚动，键盘要能聚焦进来
+            tabIndex: 0,
           },
           children: [child],
         };

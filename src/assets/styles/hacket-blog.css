@@ -1,0 +1,294 @@
+/* Hacket 文档页：博客列表、文章、Category / Tag、404。
+   站点外壳见 hacket-dashboard.css。由 tailwind.css 引入 `@layer components`。 */
+
+/* ---------- 页面容器和正文行宽 ---------- */
+.hk-doc {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+/* 正文行宽约 65 个拉丁字符，合 40 个汉字 */
+.hk-measure {
+  max-width: 65ch;
+  margin-inline: auto;
+}
+
+.hk-page-title {
+  margin-top: 1.25rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--aw-color-text-heading);
+}
+
+.hk-section-title {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--aw-color-text-muted);
+}
+
+@media (width < 40rem) {
+  .hk-doc {
+    padding: 1.5rem 1rem 3rem;
+  }
+}
+
+/* ---------- 文章列表：纯文字行 ---------- */
+.hk-post-list {
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--hacket-border);
+}
+
+.hk-post {
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--hacket-border);
+}
+
+.hk-post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  font-family: var(--aw-font-mono);
+  font-size: 0.75rem;
+  color: var(--aw-color-text-muted);
+}
+
+.hk-post-meta a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hk-post-meta a:hover {
+  color: var(--aw-color-text-heading);
+  text-decoration: underline;
+}
+
+.hk-post-title {
+  margin-top: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.hk-post-title a {
+  color: var(--aw-color-text-heading);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.hk-post-title a:hover {
+  color: var(--aw-color-primary);
+}
+
+.hk-post-excerpt {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--aw-color-text-default);
+}
+
+.hk-post-tags {
+  margin-top: 0.75rem;
+}
+
+/* ---------- 标签：纯文字，不带底色 ---------- */
+.hk-tag {
+  display: inline-flex;
+  margin-inline-end: 0.75rem;
+  font-family: var(--aw-font-mono);
+  font-size: 0.75rem;
+}
+
+.hk-tag a {
+  color: var(--aw-color-text-muted);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.hk-tag a:hover {
+  color: var(--aw-color-text-heading);
+  text-decoration: underline;
+}
+
+/* ---------- 文章页 ---------- */
+.hk-article-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: center;
+}
+
+/* 正文填满所在列。margin-inline: auto 会让 grid item 按内容收缩，被代码块和表格撑出屏幕 */
+.hk-article-layout > .hk-measure {
+  width: 100%;
+}
+
+.hk-article-title {
+  margin-top: 0.75rem;
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  color: var(--aw-color-text-heading);
+}
+
+.hk-article-excerpt {
+  margin-top: 0.75rem;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--aw-color-text-default);
+}
+
+.hk-prose {
+  margin-top: 2rem;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.hk-article-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--hacket-border);
+}
+
+.hk-related {
+  margin-top: 2.5rem;
+}
+
+/* ---------- 目录：xl 起出现在正文右侧，跟随滚动 ---------- */
+.hk-toc {
+  display: none;
+}
+
+.hk-toc-title {
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--aw-color-text-muted);
+}
+
+.hk-toc ul {
+  margin: 0;
+  padding: 0;
+  border-left: 1px solid var(--hacket-border);
+  list-style: none;
+}
+
+.hk-toc a {
+  display: block;
+  margin-left: -1px;
+  padding-block: 0.3rem;
+  padding-inline-start: 0.875rem;
+  border-left: 1px solid transparent;
+  color: var(--aw-color-text-muted);
+  line-height: 1.4;
+  text-decoration: none;
+  transition:
+    color 150ms ease,
+    border-color 150ms ease;
+}
+
+.hk-toc a:hover {
+  color: var(--aw-color-text-heading);
+}
+
+/* 当前小节由 tocClient.ts 写 is-active */
+.hk-toc a.is-active {
+  border-left-color: var(--aw-color-primary);
+  color: var(--aw-color-text-heading);
+}
+
+.hk-toc .is-nested a {
+  padding-inline-start: 1.625rem;
+}
+
+@media (width >= 80rem) {
+  .hk-article-layout {
+    grid-template-columns: minmax(0, 65ch) 14rem;
+    gap: 4rem;
+  }
+
+  .hk-toc {
+    position: sticky;
+    top: 5rem;
+    align-self: start;
+    display: block;
+    max-height: calc(100vh - 6rem);
+    overflow-y: auto;
+    font-size: 0.8125rem;
+  }
+}
+
+/* ---------- 分页和返回 ---------- */
+.hk-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.hk-back {
+  margin-top: 1.5rem;
+}
+
+.hk-doc :is(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--aw-color-primary);
+  outline-offset: 2px;
+}
+
+/* ---------- 404 ---------- */
+.hk-404 {
+  display: flex;
+  min-height: 60vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hk-404-code {
+  font-family: var(--aw-font-mono);
+  font-size: 6rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: color-mix(in srgb, var(--aw-color-text-muted) 80%, transparent);
+}
+
+.hk-404-title {
+  margin-top: 1.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--aw-color-text-heading);
+}
+
+.hk-404-text {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  color: var(--aw-color-text-muted);
+}
+
+.hk-404 .hk-btn {
+  margin-top: 1.5rem;
+}
+
+/* ---------- 动效 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hk-post-title a,
+  .hk-tag a,
+  .hk-toc a,
+  .hk-btn {
+    transition: none;
+  }
+}

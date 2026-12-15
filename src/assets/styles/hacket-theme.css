@@ -1,4 +1,4 @@
-/* Hacket · 聚宝盆极客导航主题（独立文件，便于上游 AstroWind 无冲突合并）。
+/* Hacket · 极客导航主题（独立文件，便于上游 AstroWind 无冲突合并）。
    这里只放 token 和品牌印记。站点外壳和首页样式在 hacket-dashboard.css、hacket-widgets.css、hacket-nav.css。
    配色方法取自 Vercel Geist 与 Linear：中性低饱和底色分三级海拔，每级配一级描边；
    金色只做焦点强调，不用来铺面。文字 token 对页面、卡片、悬停面都达到 WCAG AA。 */
@@ -17,7 +17,7 @@
 
   --aw-color-text-heading: rgb(24 24 27);
   --aw-color-text-default: rgb(63 63 70);
-  --aw-color-text-muted: rgb(107 107 117);
+  --aw-color-text-muted: rgb(100 100 110);
   --aw-color-bg-page: rgb(250 250 249); /* #FAFAF9 */
   --aw-color-bg-page-dark: rgb(9 9 11);
 
@@ -36,10 +36,10 @@
   --hacket-shadow: 0 1px 2px rgb(24 24 27 / 5%);
 
   /* 六界的强调色。变量名是 hacket-nav.json 里的分组 key 加 --group- 前缀 */
-  --group-own: #0f766e;
+  --group-own: #0c6b64;
   --group-divine: #be123c;
   --group-realm: #0369a1;
-  --group-immortal: #8f5d06;
+  --group-immortal: #825503;
   --group-mortal: #9a3412;
   --group-spirit: #157038;
 }
@@ -53,7 +53,7 @@
 
   --aw-color-text-heading: rgb(250 250 250);
   --aw-color-text-default: rgb(161 161 170);
-  --aw-color-text-muted: rgb(133 133 142);
+  --aw-color-text-muted: rgb(140 140 149);
   --aw-color-bg-page: rgb(9 9 11); /* #09090B */
 
   /* 强调色是亮色，按钮上的文字要用深色才够对比 */

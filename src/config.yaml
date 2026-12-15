@@ -1,6 +1,6 @@
 site:
   name: Hacket
-  site: 'https://astrowind.shengfanzeng.workers.dev'
+  site: 'https://home.hacket.app'
   base: '/'
   trailingSlash: false
 

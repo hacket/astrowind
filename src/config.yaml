@@ -29,7 +29,8 @@ i18n:
 
 apps:
   blog:
-    isEnabled: true
+    # 博客暂时隐藏：还没有自己的文章。恢复时把这里和下面 list 的 isEnabled 一起改回 true
+    isEnabled: false
     postsPerPage: 8
 
     post:
@@ -39,7 +40,8 @@ apps:
         index: true
 
     list:
-      isEnabled: true
+      # 顶栏的博客和 RSS 入口读这个开关，页面和 rss.xml 读上面那个，两个都关才藏得干净
+      isEnabled: false
       pathname: 'blog' # Blog main path, you can change this to "articles" (/articles)
       robots:
         index: true

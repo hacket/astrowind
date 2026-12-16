@@ -35,3 +35,13 @@ const { post, url } = Astro.props;
     <SocialShare url={url} text={post.title} />
   </div>
 </article>
+
+<script>
+  // The third-party lite-vimeo player (astro-embed-vimeo) appends its iframe without a title,
+  // so screen readers get no name for it (WCAG 4.1.2). Name it right after it is created.
+  document.addEventListener('click', (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    const frame = target?.closest('lite-vimeo')?.querySelector('iframe:not([title])');
+    if (frame instanceof HTMLIFrameElement) frame.title = 'Vimeo';
+  });
+</script>

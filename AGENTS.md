@@ -147,7 +147,7 @@ The site is deployed by Cloudflare Workers Builds: pushing to `main` builds and 
 
 ## Content Security Policy
 
-Astro's native CSP is **not** enabled. The site ships its policy as a response header instead: the `Content-Security-Policy` line in `public/_headers`. It allows scripts, styles, fonts and connections from this origin only, images from any HTTPS host, and frames from YouTube (privacy-enhanced) and Vimeo, which is what the `astro-embed` components use.
+Astro's native CSP is **not** enabled. The site ships its policy as a response header instead: the `Content-Security-Policy` line in `public/_headers`. It allows scripts, styles, fonts and connections from this origin only, images from any HTTPS host, and frames from YouTube (privacy-enhanced) and Vimeo, which is what the `astro-embed` components use. One script is allowed from outside: `https://static.cloudflareinsights.com/beacon.min.js`. Cloudflare injects that Web Analytics beacon into every HTML response as long as the zone has Web Analytics automatic setup on (it only shows up for browser requests, so a `curl` of the page never reveals it); the beacon reports back to this origin's `/cdn-cgi/rum`, which `connect-src 'self'` covers. If you turn automatic setup off, remove the entry.
 
 - `'unsafe-inline'` stays for scripts and styles. Astro inlines the theme bootstrap and the small client scripts, and a `_headers` file cannot carry hashes that change with every build.
 - When you add a script, font, request or embed from another host, add the host to the matching directive, then check the browser console for `Content Security Policy` errors. Google Analytics, for instance, needs `https://www.googletagmanager.com` in `script-src` and `https://*.google-analytics.com` in `connect-src`.

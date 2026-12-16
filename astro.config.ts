@@ -22,15 +22,25 @@ import { readingTimeRemarkPlugin, responsiveTablesRehypePlugin } from './src/uti
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-// Tag pages are served as noindex (see apps.blog.tag in src/config.yaml), so they
-// must stay out of the sitemap as well. The site config is read here because
-// 'astrowind:config' only exists once the integration has started.
+// Pages served as noindex must stay out of the sitemap. The sitemap integration cannot
+// see a page's robots meta tag, so both sources are read here: the tag route in
+// src/config.yaml ('astrowind:config' only exists once the integration has started)
+// and `metadata.robots.index: false` in a post's front matter.
 const siteConfig = yaml.load(fs.readFileSync(path.join(__dirname, 'src/config.yaml'), 'utf8')) as {
   apps?: { blog?: { tag?: { pathname?: string; robots?: { index?: boolean } } } };
 };
 const tagConfig = siteConfig.apps?.blog?.tag;
 const tagNoindex = Boolean(tagConfig && tagConfig.robots?.index === false);
 const tagPath = `/${tagConfig?.pathname ?? 'tag'}/`;
+const postDir = path.join(__dirname, 'src/data/post');
+const noindexPostSlugs = fs
+  .readdirSync(postDir)
+  .filter((file) => {
+    if (!/\.mdx?$/.test(file)) return false;
+    const frontmatter = fs.readFileSync(path.join(postDir, file), 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1];
+    return Boolean(frontmatter && /^\s*index:\s*false\s*$/m.test(frontmatter));
+  })
+  .map((file) => file.replace(/\.mdx?$/, '').toLowerCase());
 
 const hasExternalScripts = false;
 const whenExternalScripts = (items: (() => AstroIntegration) | (() => AstroIntegration)[] = []) =>
@@ -73,7 +83,11 @@ export default defineConfig({
 
   integrations: [
     sitemap({
-      filter: (page) => !(tagNoindex && new URL(page).pathname.startsWith(tagPath)),
+      filter: (page) => {
+        const pathname = new URL(page).pathname.toLowerCase();
+        const isNoindexPost = noindexPostSlugs.some((slug) => pathname.endsWith(`/${slug}`));
+        return !isNoindexPost && !(tagNoindex && pathname.startsWith(tagPath));
+      },
     }),
     mdx(),
     icon({

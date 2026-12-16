@@ -147,7 +147,10 @@ The site is deployed by Cloudflare Workers Builds: pushing to `main` builds and 
 
 ## Content Security Policy
 
-Astro's native CSP is intentionally **not** enabled in this version: it is incompatible with `<ClientRouter />` view transitions (shipped on by default) and would break the arbitrary third-party scripts a template user typically adds. CSP is deferred to AstroWind v2, where the component model (and optional SSR) make it clean and opt-in.
+Astro's native CSP is **not** enabled. The site ships its policy as a response header instead: the `Content-Security-Policy` line in `public/_headers`. It allows scripts, styles, fonts and connections from this origin only, images from any HTTPS host, and frames from YouTube (privacy-enhanced) and Vimeo, which is what the `astro-embed` components use.
+
+- `'unsafe-inline'` stays for scripts and styles. Astro inlines the theme bootstrap and the small client scripts, and a `_headers` file cannot carry hashes that change with every build.
+- When you add a script, font, request or embed from another host, add the host to the matching directive, then check the browser console for `Content Security Policy` errors. Google Analytics, for instance, needs `https://www.googletagmanager.com` in `script-src` and `https://*.google-analytics.com` in `connect-src`.
 
 ## Verification Checklist
 

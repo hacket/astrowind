@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-Hacket is a personal start page and blog, forked from the AstroWind template and built with **Astro v7** and **Tailwind CSS v4**. It is a fully static site, live at `https://home.hacket.app`.
+Hacket is a personal start page and blog, forked from the AstroWind template and built with **Astro v7** and **Tailwind CSS v4**. It is a fully static site, live at `https://home.hacket.app`. The blog is currently switched off in `src/config.yaml` (`apps.blog.isEnabled` and `apps.blog.list.isEnabled` are both `false`) because it has no posts of its own yet. The blog list, post, category and tag pages and `rss.xml` are not built, and the header and footer show no blog or RSS links. Turn both flags back on together to bring the blog back.
 
 **Stack:** Astro v7 | Tailwind CSS v4 | TypeScript 5.9 | MDX | Sharp. There is no UI framework: the only client scripts are Astro's `<ClientRouter />` and two small TypeScript modules.
 
@@ -158,8 +158,8 @@ After changes, always verify:
 
 1. `npm run build` succeeds
 2. `npm run check` passes (`astro check`, ESLint and Prettier). `.prettierrc.mjs` sets `endOfLine: 'auto'`, so Prettier accepts the CRLF line endings that a Windows checkout produces
-3. Pages render within the viewport from 320px to 1920px wide, in both dark and light mode: homepage, blog list, a post, category, tag and the 404 page
+3. Pages render within the viewport from 320px to 1920px wide, in both dark and light mode: homepage, blog list, a post, category, tag and the 404 page. While the blog is switched off, the blog list, post, category and tag pages are not generated, so only the homepage and the 404 page are checked
 4. Run axe (WCAG 2.0/2.1 A and AA, plus best-practice rules) on those pages and on the interactive states of the homepage (typed query, empty result, hover, keyboard focus). The homepage has transient states that only appear after typing
-5. Move between pages with the client router (homepage, blog list, a post and back) and check that the clock restarts, the table of contents is rebuilt and no listener accumulates
+5. Move between pages with the client router (homepage, blog list, a post and back) and check that the clock restarts, the table of contents is rebuilt and no listener accumulates. While the blog is switched off, the only in-site link is the 404 page's link back to the homepage
 6. Structured data describes the site it is on: blog posts emit `BlogPosting` and `BreadcrumbList` from their frontmatter, and the home page emits none (see `.agents/skills/add-structured-data.md`); anything you add must be true for your site
 7. After a deploy, fetch the live HTML and look for a marker that only the new build has; do not poll for hashed asset file names
